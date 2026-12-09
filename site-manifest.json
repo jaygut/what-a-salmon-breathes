@@ -117,8 +117,8 @@
       "sha256": "7a0d9d70e99a733e46d416cce7463cdf1862d0e92c292a1d047ddb3d706db20a"
     },
     "scroll/story.js": {
-      "bytes": 27209,
-      "sha256": "69c91a67a3d166a127fac6c588903e1a8e0cf1c6858540e15b1cecc30a76fef8"
+      "bytes": 27205,
+      "sha256": "b17f532ffbb8dd9f43c0792aec42efbf09b95ebb0d57e4d1a2c120bec42694f4"
     },
     "scroll/vendor/three-0.185.1/LICENSE": {
       "bytes": 1081,

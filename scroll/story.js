@@ -432,7 +432,7 @@ async function start() {
 }
 const privateMaster = {
   path:"../film/outputs/master/what-a-salmon-breathes.mp4", captions:"../film/outputs/master/captions.vtt", transcript:"../film/outputs/master/transcript.md",
-  action:"Watch film", title:"Private film"
+  action:"Watch film", title:"The film"
 };
 const reviewAnimatic = {
   path:"../film/outputs/animatic.mp4", captions:"../film/outputs/animatic.vtt", transcript:"../film/outputs/animatic-transcript.md",
