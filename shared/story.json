@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "slug": "what-a-salmon-breathes",
+  "status": "private_animatic_in_review",
+  "duration_s": 150,
+  "beats": [
+    {
+      "id": "river",
+      "start_s": 0,
+      "end_s": 20,
+      "title": "Two waters",
+      "guardrail": "Follow the wild sea-run life history in its own chapter. Introduce Stulaigh as a separate farm population.",
+      "source_ids": [
+        "L01",
+        "G01",
+        "A01",
+        "A02",
+        "A04"
+      ]
+    },
+    {
+      "id": "breath",
+      "start_s": 20,
+      "end_s": 52,
+      "title": "Follow one breath",
+      "guardrail": "Trace water from the mouth past the arches, filaments and secondary lamellae and out under the operculum. Label flow and changes of scale as illustrations.",
+      "source_ids": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ]
+    },
+    {
+      "id": "lesion",
+      "start_s": 52,
+      "end_s": 90,
+      "title": "When the exchange surface changes",
+      "guardrail": "Align the illustrated tissues and link them to the published histology. Retain the scale bar in each original panel.",
+      "source_ids": [
+        "D01",
+        "D02",
+        "A01"
+      ]
+    },
+    {
+      "id": "capacity",
+      "start_s": 90,
+      "end_s": 115,
+      "title": "The margin to breathe",
+      "guardrail": "Report oxygen consumption and hypoxia tolerance in the study smolts. Identify individual welfare as an open question.",
+      "source_ids": [
+        "P01",
+        "W01"
+      ]
+    },
+    {
+      "id": "coast",
+      "start_s": 115,
+      "end_s": 140,
+      "title": "Pull back to South Uist",
+      "guardrail": "Locate the farm and date the inspection. Give British Columbia associations and regional models their own population and spatial scale.",
+      "source_ids": [
+        "I01",
+        "E01",
+        "S01",
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "decision",
+      "start_s": 140,
+      "end_s": 150,
+      "title": "What would you measure next?",
+      "guardrail": "Frame observation, reassessment and handling as questions. Keep the evidence and uncertainty visible.",
+      "source_ids": [
+        "W01",
+        "W02",
+        "I01"
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "operculum",
+      "beat_id": "breath",
+      "label": "Operculum",
+      "copy": "The operculum is the bony cover behind the eye. Water leaves beneath its trailing edge after passing over the gills.",
+      "source_ids": [
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "id": "arch",
+      "beat_id": "breath",
+      "label": "Gill arch",
+      "copy": "A curved gill arch supports rows of filaments. Turn the arch to see where the filaments attach.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    {
+      "id": "filament",
+      "beat_id": "breath",
+      "label": "Gill filament",
+      "copy": "Each filament carries rows of secondary lamellae along its length.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    {
+      "id": "lamella",
+      "beat_id": "breath",
+      "label": "Secondary lamellae",
+      "copy": "Water passes between neighbouring lamellae while blood flows inside them. Oxygen crosses the thin tissue that separates the two.",
+      "source_ids": [
+        "A01",
+        "A03"
+      ]
+    },
+    {
+      "id": "affected-tissue",
+      "beat_id": "lesion",
+      "label": "Affected tissue",
+      "copy": "In the published gill sections, thickened tissue bridges neighbouring lamellae. The reconstruction shows how that bridge changes the space between them.",
+      "source_ids": [
+        "D01",
+        "D02"
+      ]
+    },
+    {
+      "id": "oxygen",
+      "beat_id": "capacity",
+      "label": "Oxygen and respiratory reserve",
+      "copy": "Researchers measured how much oxygen the smolts used at rest and how they responded as oxygen levels fell. Those measurements describe the fish in their study.",
+      "source_ids": [
+        "P01",
+        "W01"
+      ]
+    },
+    {
+      "id": "site",
+      "beat_id": "coast",
+      "label": "Stulaigh historical case",
+      "copy": "The Stulaigh report records several agents during the same event. Their individual contributions to the reported losses remain unknown.",
+      "source_ids": [
+        "I01",
+        "S01"
+      ]
+    },
+    {
+      "id": "map",
+      "beat_id": "coast",
+      "label": "Coastal conditions",
+      "copy": "The public register locates the farm. A regional model describes the surrounding shelf waters, while oxygen inside a pen requires a local measurement.",
+      "source_ids": [
+        "G01",
+        "G02",
+        "E01"
+      ]
+    },
+    {
+      "id": "welfare",
+      "beat_id": "decision",
+      "label": "Before acting",
+      "copy": "What could observations of breathing, behaviour and water conditions tell us about the costs of further handling?",
+      "source_ids": [
+        "W01",
+        "W02"
+      ]
+    }
+  ]
+}

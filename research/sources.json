@@ -1,0 +1,137 @@
+{
+  "A01": {
+    "url": "https://bpb-us-e1.wpmucdn.com/you.stonybrook.edu/dist/c/1963/files/2017/02/Allam-Pales-Espinosa_Mucosal-immunity-Book-2015-2ko1zba.pdf#page=112",
+    "type": "anatomy",
+    "claim": "Fish gill filaments carry respiratory lamellae. Water in interlamellar spaces and blood inside capillaries remain separate.",
+    "display_claim": "Each gill arch carries rows of filaments lined with secondary lamellae. As water passes between the plates, oxygen crosses the thin lining into blood circulating inside."
+  },
+  "D01": {
+    "url": "https://www.gov.scot/publications/diseases-of-wild-and-farmed-finfish/pages/amoebic-gill-disease-agd/",
+    "type": "official",
+    "claim": "Neoparamoeba perurans causes amoebic gill disease in salmonids.",
+    "display_claim": "The Scottish Government describes amoebic gill disease in salmonids and identifies its causative amoeba."
+  },
+  "D02": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647666/",
+    "type": "histology",
+    "claim": "Published histology shows epithelial hyperplasia and fusion of secondary lamellae in affected Atlantic salmon. Verify panel license before reproducing an image.",
+    "display_claim": "Chalmers and colleagues document epithelial growth and focal lamellar fusion in Atlantic salmon. Figure 2C and 2D show tissue from different fish at different magnifications."
+  },
+  "P01": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34952237/",
+    "type": "physiology",
+    "claim": "In the studied smolts clinically light-to-moderate AGD increased energetic requirements and reduced hypoxia tolerance. Do not turn this into individual welfare intensity, duration, or a site threshold.",
+    "display_claim": "In the Atlantic salmon smolts studied, resting oxygen consumption rose with increasing disease signs. Fish with more extensive gill lesions tolerated low oxygen less well."
+  },
+  "E01": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9147833/",
+    "type": "observational",
+    "claim": "British Columbia audits found an association between seawater temperature and elevated gill scores. A salinity association depended on amoeba detection. These are observations in that population.",
+    "display_claim": "In British Columbia farm audits, poorer gill scores were associated with warmer water. The relationship between salinity and gill score depended on detection of the amoeba."
+  },
+  "I01": {
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/transparency-data/2022/03/fish-health-inspectorate-case-information-2022/documents/september-2022/cases-20220369-20220438/cases-20220369-20220438/govscot%3Adocument/Cases%2B20220369-20220438.pdf#page=19",
+    "type": "inspection",
+    "claim": "Stulaigh case 2022-0418 documents 42,073 reported losses across two weeks attributed to gill infections; several agents were detected. No AGD-only attribution.",
+    "display_claim": "The farm at Stulaigh reported 42,073 losses from gill infections over two weeks. The inspection records several agents and leaves their individual contributions unresolved."
+  },
+  "G01": {
+    "url": "https://aquaculture.scotland.gov.uk/Map",
+    "type": "official geography",
+    "claim": "Use to identify public facility locations and areas, not to infer exposure, pathogen routes, or farm practices.",
+    "display_claim": "Scotland’s aquaculture register gives the location of the Stulaigh site off South Uist."
+  },
+  "G02": {
+    "url": "https://data.marine.copernicus.eu/product/NWSHELF_MULTIYEAR_PHY_004_009/description",
+    "type": "regional reanalysis",
+    "claim": "7 km physical reanalysis suitable for broad context, not a fish-pen observation.",
+    "display_claim": "The Northwest Shelf physical reanalysis describes regional ocean conditions on a 7 km grid. Conditions at an individual pen require local measurements."
+  },
+  "W01": {
+    "url": "https://welfarefootprint.org/framework",
+    "type": "method",
+    "claim": "Keep observed evidence and inferred affective state separate; intensity and duration require a reviewed empirical basis.",
+    "display_claim": "The Welfare Footprint Framework distinguishes evidence about an animal’s condition from estimates of the intensity and duration of an adverse experience."
+  },
+  "W02": {
+    "url": "https://welfarefootprint.org/salmon",
+    "type": "client context",
+    "claim": "WFI already studies salmon; their hatchery work is a bridge to this marine-phase proposal, not endorsement.",
+    "display_claim": "The institute’s research follows salmon during the hatchery stage. Stulaigh contributes a separate account of fish held at a marine site."
+  },
+  "S01": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9415954/",
+    "type": "longitudinal",
+    "claim": "Scottish longitudinal work shows the challenges of interpreting complex gill disorder across sites and co-occurring agents.",
+    "display_claim": "Longitudinal observations from two Scottish farms illustrate how gill changes and co-occurring agents can vary across sites."
+  },
+  "L01": {
+    "url": "https://www.fisheries.noaa.gov/species/atlantic-salmon",
+    "type": "life history",
+    "claim": "Atlantic salmon naturally connect freshwater and sea. Depict a wild life-history inset separately from a farmed cohort; no implied common path.",
+    "display_claim": "Sea-run Atlantic salmon hatch and rear in fresh water, feed at sea, and return to fresh water to spawn."
+  },
+  "A02": {
+    "title": "Atlantic salmon photographed in profile",
+    "url": "https://doi.org/10.5281/zenodo.23914622",
+    "type": "specimen photographs",
+    "claim": "Fjorden and colleagues provide a lateral photograph of a farmed Atlantic salmon, used here to check external shape.",
+    "display_claim": "This photograph in Fjorden and colleagues’ dataset shows a farmed Atlantic salmon out of water. Its profile provides a reference for the shape of the head, fins and tail."
+  },
+  "A03": {
+    "title": "The shape of a salmon red blood cell",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4234517/#F4",
+    "type": "cell morphology",
+    "claim": "Mature Atlantic salmon erythrocytes have an ellipsoidal profile and a nucleus.",
+    "display_claim": "In Finstad and colleagues’ images, a mature Atlantic salmon red blood cell has an oval outline and a visible nucleus. These features guide the illustrated cells in the exchange sequence."
+  },
+  "A04": {
+    "title": "A photographic reference for skin and scales",
+    "url": "https://doi.org/10.5281/zenodo.21373695",
+    "type": "photographic surface reference",
+    "claim": "Talha Laique’s NMBU photographs supplied reference detail for the reconstructed salmon skin.",
+    "display_claim": "Talha Laique’s photographs of Atlantic salmon contributed colour and scale detail to the reconstructed skin. The source set identifies anatomical regions including the eye and gill cover."
+  },
+  "A05": {
+    "url": "https://doi.org/10.1152/physrev.00050.2003",
+    "type": "physiology review",
+    "title": "The multifunctional fish gill",
+    "claim": "David H. Evans, Peter M. Piermarini and Keith P. Choe reviewed fish gill physiology in 2005. Water passes between secondary lamellae in the opposite direction to blood flowing within them. The arrows in the reconstruction show this countercurrent arrangement.",
+    "display_claim": "Water flows between the secondary lamellae. Blood inside them flows in the opposite direction. The arrows show these directions at an illustrative speed."
+  },
+  "C01": {
+    "url": "https://www.gov.scot/publications/scottish-fish-farm-production-survey-2022/pages/5/",
+    "type": "official statistics",
+    "title": "Scottish Fish Farm Production Survey 2022",
+    "claim": "The Scottish Government Marine Directorate reported 169,194 tonnes of farmed Atlantic salmon in 2022, down 36,199 tonnes (18%) from 2021. The survey measures national production as the live weight of fish at harvest.",
+    "display_claim": "Scotland produced 169,194 tonnes of farmed Atlantic salmon in 2022, measured as live weight at harvest. Production fell by 18% from 2021."
+  },
+  "C02": {
+    "url": "https://www.gov.scot/publications/scottish-fish-farm-production-survey-2024/pages/5/",
+    "type": "official statistics",
+    "title": "Scottish Fish Farm Production Survey 2024 · Survival to harvest",
+    "claim": "The Scottish Government’s 2024 production survey reports that survival from smolt input to harvest averaged 61.8% across its five production areas for the 2022 year class. The Western Isles fell below that average. The indicator describes outcomes across areas and does not assign causes of loss.",
+    "display_claim": "For the 2022 smolt year class, survival to harvest averaged 61.8% across Scotland’s five production areas. The Western Isles fell below this average."
+  },
+  "C03": {
+    "url": "https://www.csiro.au/en/research/animals/breeding/salmon-gill-disease-agd",
+    "type": "agency estimate",
+    "title": "CSIRO · Atlantic salmon gill disease in Tasmania",
+    "claim": "On a page last updated on 7 January 2021, CSIRO reports two figures for Tasmania. It estimates that treatment and lost productivity together cost the salmon industry $40 million per year. It also reports that treatment adds $1.50 per kilogram to production costs. The page gives no calculation period, method or currency code. Amounts retain the published $ symbol.",
+    "display_claim": "CSIRO estimates that AGD treatment and lost productivity together cost Tasmania’s salmon industry $40 million a year. It also reports that treatment adds $1.50 per kilogram to production costs. The agency last updated the page in January 2021. The date and method behind the figures are unspecified."
+  },
+  "T01": {
+    "url": "https://doi.org/10.3390/microorganisms9050967",
+    "type": "original research",
+    "title": "Freshwater bathing as AGD treatment",
+    "claim": "Richard S. Taylor and colleagues (2021) describe two- to three-hour freshwater baths as the main commercial AGD treatment for Atlantic salmon farmed at sea. The introduction describes the shift from tarpaulin liners to wellboats. These statements give industry background for the authors’ original study.",
+    "display_claim": "In 2021, Taylor and colleagues described two- to three-hour freshwater baths as the main AGD treatment for Atlantic salmon farmed at sea. They reported that most of these baths took place in wellboats."
+  },
+  "T02": {
+    "url": "https://doi.org/10.3390/microorganisms10020202",
+    "type": "original research",
+    "title": "Commercial AGD treatments and their logistics",
+    "claim": "Jemma Hudson and colleagues (2022) identify freshwater and hydrogen peroxide baths as the two commercial AGD treatments used at the time. Their discussion notes that loading large numbers of fish into wellboat tanks for freshwater treatment can take one to two hours. This is background on commercial practice.",
+    "display_claim": "In 2022, Hudson and colleagues described two commercial AGD treatments, freshwater baths and hydrogen peroxide baths. They reported that loading large numbers of fish into wellboat tanks for freshwater treatment could take one to two hours."
+  }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071719">
+  <title>What a Salmon Breathes · An illustrated case study</title>
+  <link rel="stylesheet" href="story.css">
+  <script type="module" src="story.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reading">Skip to the chapters</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="#top">Atlantic salmon <em>Salmo salar</em></a>
+    <nav aria-label="Page">
+      <a href="#scene-index">Scenes</a>
+      <a href="#references">Sources</a>
+
+    </nav>
+  </header>
+  <main id="top">
+    <div class="open-water">
+      <canvas class="water-light" aria-hidden="true"></canvas>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">What a salmon <em>breathes</em></h1>
+        <p>Follow water through a salmon’s gills, from the lifting edge of the gill cover to the thin plates where oxygen enters the blood. The journey ends at a sea farm off South Uist, where a 2022 inspection recorded how many fish the farm had lost to gill infections.</p>
+        <div class="hero-actions"><a class="enter" href="#breath">Follow one breath <span aria-hidden="true">↓</span></a><button id="open-film" hidden><span id="film-action">Watch animatic</span> <span>2:30</span></button></div>
+      </div>
+      <figure class="hero-plate">
+        <div class="hero-field">
+          <noscript><img class="static-fish" src="model-poster.webp" width="1120" height="440" alt="The lateral view of an Atlantic salmon shows the mouth and gill cover near the head, with the tail to the right."></noscript>
+          <div id="hero-specimen" role="group" aria-label="Explore the exterior of an Atlantic salmon"></div>
+        </div>
+        <figcaption><span><span>Anatomical reconstruction</span> <a id="open-photo" href="https://doi.org/10.5281/zenodo.23914622">View a photographed salmon</a></span>
+          <div id="hero-orbit" hidden></div>
+          <noscript><span>Skin detail adapted from <a href="https://doi.org/10.5281/zenodo.21373695">Talha Laique’s photographs</a> at NMBU, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The artist cropped, resampled and adjusted the lighting before blending it into the reconstruction.</span></noscript>
+        </figcaption>
+      </figure>
+    </section>
+    </div>
+
+    <nav id="scene-index" class="scene-index wrap" aria-label="Explore six scenes">
+      <a href="#river">Habitats<small>River to sea</small></a><a href="#breath">Breathing anatomy<small>Gill cover to lamella</small></a><a href="#lesion">Gill lesions<small>Tissue sections</small></a><a href="#capacity">Oxygen physiology<small>A laboratory group</small></a><a href="#coast">Farm record &amp; map<small>One site, two weeks</small></a><a href="#decision">Welfare questions<small>One fish</small></a>
+    </nav>
+    <div id="reading" class="study wrap">
+      <div class="figure-column">
+        <figure class="instrument" aria-labelledby="plate-title">
+          <div class="plate-head">
+            <span id="plate-title">Animal view</span>
+            <span id="plate-scale">Whole animal</span>
+          </div>
+          <div class="stage">
+            <div id="specimen" role="group" aria-label="Interactive anatomical illustration"></div>
+            <div id="compare-layer" aria-hidden="true" inert hidden></div>
+            <div id="split-ui" hidden>
+              <span class="split-name left">Healthy reference</span><span class="split-name right">AGD-associated</span>
+              <div id="split-rule"></div><button id="split-grip" type="button" role="slider" aria-label="Reference and affected tissue divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half reference and half affected">↔</button>
+            </div>
+            <div id="river-atlas" hidden></div>
+            <div id="coast-map" hidden></div>
+            <noscript><p>The chapters below include the anatomical descriptions and links to the underlying studies.</p></noscript>
+          </div>
+          <div id="scale-route" role="group" aria-label="Explore the breathing route" hidden>
+            <button type="button" data-seek="22">Gill cover</button><i aria-hidden="true">›</i>
+            <button type="button" data-seek="34">Arch &amp; filaments</button><i aria-hidden="true">›</i>
+            <button type="button" data-seek="42">Lamellae</button><i aria-hidden="true">›</i>
+            <button type="button" data-seek="49">Exchange</button>
+          </div>
+          <figcaption id="figure-caption">The salmon’s gill cover lies just behind the eye.</figcaption>
+          <div class="controls" hidden>
+            <div class="timeline">
+              <button id="play" class="play" aria-label="Play illustrated timeline"><span class="play-mark" aria-hidden="true"></span><span id="play-text">Play</span></button>
+              <label class="sr" for="scrub">Story time</label>
+              <input id="scrub" type="range" min="0" max="150" step="0.1" value="0" aria-valuetext="0:00 of 2:30">
+              <output id="clock" for="scrub" class="clock">0:00 / 2:30</output>
+            </div>
+            <div class="inspection">
+              <div id="rotate-control" hidden></div>
+              <label id="compare-control" hidden>Gill tissue <select id="compare"><option value="split">Split comparison</option><option value="reference">Healthy reference</option><option value="affected">AGD-associated</option></select></label>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div id="chapters" class="chapters">
+        <section id="river" class="chapter" data-mode="habitat">
+          <p class="overline">Life history</p>
+          <h2>Two waters</h2>
+          <p>A wild Atlantic salmon begins life in fresh water. For fish that grow at sea, the estuary is a crossing they make as smolts on the way out and as adults on the way back to spawn.</p>
+          <p class="secondary">This migration belongs to wild, sea-run salmon. The later inspection concerned farmed fish at Stulaigh.</p>
+
+          <div class="scene-lens" id="river-lens"></div>
+          <noscript><a class="static-source" href="https://www.fisheries.noaa.gov/species/atlantic-salmon">Read the life history from NOAA Fisheries</a></noscript>
+          <p class="bridge">In the river and at sea, the same exchange repeats with every breath. Follow one of them, starting at the gill cover.</p>
+        </section>
+        <section id="breath" class="chapter" data-mode="anatomy">
+          <p class="overline">Anatomy</p>
+          <h2>Follow one breath</h2>
+          <p>Watch the edge of the gill cover as it lifts. Water that entered through the mouth has passed over rows of filaments before it leaves through this opening.</p>
+          <p class="secondary">Each gill arch supports two rows of filaments. Turn one filament to see its secondary lamellae. Water flows between these thin plates while blood circulates inside them, separated by a thin layer of tissue that oxygen can cross.</p>
+          <noscript><a class="static-source" href="https://bpb-us-e1.wpmucdn.com/you.stonybrook.edu/dist/c/1963/files/2017/02/Allam-Pales-Espinosa_Mucosal-immunity-Book-2015-2ko1zba.pdf#page=112">Read the review of fish gill structure</a></noscript>
+          <p class="bridge">Keep the same filament in view. In the next chapter only the tissue changes.</p>
+        </section>
+        <section id="lesion" class="chapter" data-mode="comparison">
+          <p class="overline">Pathology</p>
+          <h2>When the exchange surface changes</h2>
+          <p>In the healthy reference, spaces separate neighbouring lamellae. In Atlantic salmon affected by amoebic gill disease (AGD), the lining can thicken until parts of adjacent plates fuse.</p>
+          <p class="secondary">The published tissue sections below show what those changes looked like in individual fish.</p>
+          <details class="histology"><summary>Read the original tissue sections</summary>
+            <p>In Figure 2, Chalmers and colleagues show distinct lamellae in panel C and areas of fusion in panel D. The samples came from different fish. The scale bar represents 100 micrometres in panel C and 50 micrometres in panel D.</p>
+            <figure class="tissue-reference">
+              <div class="histology-window"><img loading="lazy" width="800" height="902" src="../research/assets/d02-fig2.jpg" alt="Panel C shows separate lamellae with a 100 micrometre scale bar. Panel D shows focal thickening and fused lamellae with a 50 micrometre scale bar."></div>
+              <figcaption>Chalmers et al. (2017), Fig. 2C–D, cropped. <a href="https://doi.org/10.1017/S0031182017000622" target="_blank" rel="noreferrer">Publication</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></figcaption>
+            </figure>
+            <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC5647666.1/S0031182017000622_fig2.jpg" target="_blank" rel="noreferrer">Open the published Figure 2 ↗</a>
+          </details>
+          <noscript><a class="static-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5647666/">Read the published tissue study</a></noscript>
+          <p class="bridge">A tissue section reveals the shape of the gill. To find out how oxygen use changes as disease signs increase, researchers can measure oxygen consumption in resting fish.</p>
+        </section>
+        <section id="capacity" class="chapter" data-mode="physiology">
+          <p class="overline">Physiology</p>
+          <h2>The margin to breathe</h2>
+          <p>The tissue shows where the gill has changed. To learn what that means for breathing, Bowden and colleagues measured oxygen use and tolerance of low oxygen in a separate group of Atlantic salmon smolts.</p>
+          <p class="secondary">Among smolts with light to moderate signs of disease, greater signs were associated with higher oxygen consumption at rest and lower tolerance of low oxygen. Explore how the researchers measured each response.</p>
+          <div class="scene-lens" id="capacity-lens"></div>
+          <noscript><a class="static-source" href="https://pubmed.ncbi.nlm.nih.gov/34952237/">Read the study of smolt respiration</a></noscript>
+          <p class="bridge">Those measurements came from smolts in a laboratory. Off South Uist, a farm inspection recorded how many fish were lost during two weeks of gill infections.</p>
+        </section>
+        <section id="coast" class="chapter" data-mode="locator">
+          <p class="overline">Scottish inspection · 2022</p>
+          <h2>Pull back to South Uist</h2>
+          <p>Off South Uist, the farm at Stulaigh reported 42,073 losses from gill infections over two weeks in 2022. By the time inspectors visited on 7 September, several agents had been detected. The record leaves the contribution of each unresolved.</p>
+          <p class="secondary">Regional ocean data describe conditions across the shelf. At the farm itself, the September visit provides a dated observation after the August losses.</p>
+          <div class="scene-lens" id="industry-record"></div>
+          <div class="scene-lens" id="count-record"></div>
+          <noscript><a class="static-source" href="https://www.gov.scot/binaries/content/documents/govscot/publications/transparency-data/2022/03/fish-health-inspectorate-case-information-2022/documents/september-2022/cases-20220369-20220438/cases-20220369-20220438/govscot%3Adocument/Cases%2B20220369-20220438.pdf#page=19">Open the Scottish inspection record</a>
+            <p class="static-note">The inspection records fish losses, weekly mortality percentages and farm operations. The financial cost, oxygen levels in the pens during the losses and the experience of individual fish remain unknown.</p></noscript>
+          <p class="bridge">Each point in the count represents one fish. What observations would tell us about the experience of an individual?</p>
+        </section>
+        <section id="decision" class="chapter" data-mode="welfare">
+          <p class="overline">Welfare interpretation</p>
+          <h2>What would you measure next?</h2>
+          <p>At Stulaigh, observations of how the fish breathed and behaved, alongside oxygen measurements in the same pens, could help us understand what individual fish experienced and how that changed with time.</p>
+          <p class="secondary">The record describes the fish selected for examination. Questions about the other fish and their experience during handling remain open.</p>
+          <div class="scene-lens" id="decision-lens"></div>
+          <noscript><a class="static-source" href="https://welfarefootprint.org/framework">Read about the welfare assessment framework</a></noscript>
+          <p class="bridge">The synthesis below separates what was seen from what was measured elsewhere and what remains open.</p>
+        </section>
+      </div>
+    </div>
+
+    <noscript><style>.figure-column{display:none!important}.study{display:block}.chapters{width:min(100%,830px);margin:auto}.chapter,.chapter:first-child{min-height:0;padding:48px 0}.static-source{display:block;margin-top:14px;color:var(--accent)}.static-note{margin-top:10px;color:var(--muted);max-width:48ch}</style></noscript>
+    <section class="ledger wrap" id="ledger" aria-labelledby="ledger-heading">
+      <div class="ledger-head">
+        <p class="overline">Synthesis</p>
+        <h2 id="ledger-heading">What the evidence tells us</h2>
+        <p>The five groups below trace the evidence from individual gills to farm records and regional surveys. Follow a citation to see where each finding comes from.</p>
+      </div>
+      <div class="ledger-grid">
+        <section data-kind="observed" aria-labelledby="ledger-observed">
+          <h3 id="ledger-observed"><span class="kind-glyph" aria-hidden="true">●</span> Observed</h3>
+          <p class="ledger-def">Recorded at a dated inspection or in a published tissue section.</p>
+          <ul>
+            <li><span class="ledger-claim">Stulaigh reported 42,073 losses over weeks 33 and 34 of 2022 and attributed them to gill infections. Several agents were detected.</span> <a href="#references" data-cite="I01">I01</a></li>
+            <li><span class="ledger-claim">On 7 September inspectors saw lethargic fish and examined five moribund salmon.</span> <a href="#references" data-cite="I01">I01</a></li>
+            <li><span class="ledger-claim">The whole site had been treated with fresh water in June and July 2022 and with peroxide in July. A harvest removed 12,110 fish from two of the worst affected cages the day before the visit.</span> <a href="#references" data-cite="I01">I01</a></li>
+            <li><span class="ledger-claim">Published sections of AGD-affected gills show thickened lining bridging neighbouring lamellae.</span> <a href="#references" data-cite="D02">D02</a></li>
+          </ul>
+        </section>
+        <section data-kind="documented" aria-labelledby="ledger-documented">
+          <h3 id="ledger-documented"><span class="kind-glyph" aria-hidden="true">■</span> Documented</h3>
+          <p class="ledger-def">Described in published accounts of anatomy, life history and farming practice.</p>
+          <ul>
+            <li><span class="ledger-claim">Four gill arches on each side carry filaments lined with secondary lamellae. Water passes between the plates and blood flows inside them.</span> <a href="#references" data-cite="A01">A01</a></li>
+            <li><span class="ledger-claim">Wild sea-run salmon rear in rivers, grow at sea and return to fresh water to spawn.</span> <a href="#references" data-cite="L01">L01</a></li>
+            <li><span class="ledger-claim">A 2021 study by Taylor and colleagues described freshwater baths, usually aboard wellboats. A 2022 study by Hudson and colleagues described freshwater and hydrogen peroxide baths on commercial farms.</span> <a href="#references" data-cite="T01 T02">T01 · T02</a></li>
+          </ul>
+        </section>
+        <section data-kind="measured_elsewhere" aria-labelledby="ledger-elsewhere">
+          <h3 id="ledger-elsewhere"><span class="kind-glyph" aria-hidden="true">◆</span> Evidence from elsewhere</h3>
+          <p class="ledger-def">These studies, surveys and agency estimates describe other fish, places or years.</p>
+          <ul id="ledger-elsewhere-list">
+            <li><span class="ledger-claim">In laboratory smolts with light-to-moderate AGD, more signs of disease accompanied higher resting oxygen use and lower tolerance of low oxygen.</span> <a href="#references" data-cite="P01">P01</a></li>
+            <li><span class="ledger-claim">In British Columbia farm audits, warmer seawater was associated with poorer visual gill scores.</span> <a href="#references" data-cite="E01">E01</a></li>
+            <li><span class="ledger-claim">A regional ocean reanalysis describes shelf waters at a 7 km resolution, far coarser than a pen.</span> <a href="#references" data-cite="G02">G02</a></li>
+            <li><span class="ledger-claim">Scottish farms produced 169,194 tonnes of Atlantic salmon in 2022. For the 2022 smolt year class, survival to harvest averaged 61.8% across Scotland’s five production areas. The Western Isles fell below this average.</span> <a href="#references" data-cite="C01 C02">C01 · C02</a></li>
+            <li><span class="ledger-claim">An agency estimate from CSIRO combines treatment costs and lost productivity for Tasmania’s salmon industry. The financial cost of the Stulaigh event remains unknown.</span> <a href="#references" data-cite="D01 C03">D01 · C03</a></li>
+          </ul>
+        </section>
+        <section data-kind="inferred" aria-labelledby="ledger-inferred">
+          <h3 id="ledger-inferred"><span class="kind-glyph" aria-hidden="true">▲</span> Inferred or open</h3>
+          <p class="ledger-def">Interpretation that needs further evidence.</p>
+          <ul>
+            <li><span class="ledger-claim">How hard it was for individual fish at Stulaigh to breathe, and for how long, remain open questions.</span> <a href="#references" data-cite="W01 P01 I01">W01 · P01 · I01</a></li>
+            <li><span class="ledger-claim">The share of the losses due to each detected agent is unknown.</span> <a href="#references" data-cite="I01 S01">I01 · S01</a></li>
+            <li><span class="ledger-claim">The inspection records fish losses. Estimating their financial cost would require additional records.</span> <a href="#references" data-cite="I01">I01</a></li>
+          </ul>
+        </section>
+        <section data-kind="illustrative" aria-labelledby="ledger-illustrative">
+          <h3 id="ledger-illustrative"><span class="kind-glyph" aria-hidden="true">◇</span> Illustrative</h3>
+          <p class="ledger-def">Reconstruction, schematic motion or chosen colour.</p>
+          <ul>
+            <li><span class="ledger-claim">The 3D salmon, its gill tissue, flow arrows, camera travel and colours are reconstructions checked against photographs and published anatomy.</span> <a href="#references" data-cite="A01 A02 A04">A01 · A02 · A04</a></li>
+            <li><span class="ledger-claim">The scale ladder illustrates published anatomy. The field of 42,073 points visualises the number of losses the farm reported.</span> <a href="#references" data-cite="A01 I01">A01 · I01</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="ledger-review">The reconstruction, its motion and the welfare interpretation await specialist review.</p>
+    </section>
+    <section class="references wrap" id="references" aria-labelledby="ref-heading">
+      <div><h2 id="ref-heading">Evidence &amp; sources</h2>
+      <p class="ref-intro">The sources below connect each reconstruction to published anatomy, laboratory measurements or farm records. The anatomical illustrations and welfare interpretation await specialist review.</p></div>
+      <div id="source-list"><noscript>
+        <ul><li><a href="https://www.fisheries.noaa.gov/species/atlantic-salmon">NOAA Fisheries · Atlantic salmon life history</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5647666/">Histology of AGD-associated gill lesions</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/34952237/">Physiology study in Atlantic salmon smolts</a></li>
+        <li><a href="../research/sources.json">Complete case evidence register</a></li></ul>
+      </noscript></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>What a salmon breathes</span><a href="#top">Back to top ↑</a></footer>
+  <dialog id="photo-reference" aria-labelledby="photo-title">
+    <div class="drawer-head"><h2 id="photo-title">A salmon in side view</h2><button class="close" type="button" aria-label="Close the photographic reference">×</button></div>
+    <p>Follow the edge of the gill cover behind the eye, then look along the back from the large dorsal fin to the smaller adipose fin near the tail.</p>
+    <div class="photo-pair">
+      <figure><img id="documentary-photo" data-src="../research/assets/salmon-reference/fjorden-IMG_4506-lateral.webp" width="2800" height="910" alt="A farmed Atlantic salmon photographed above water has a dark, spotted back, silvery flanks, a small adipose fin and a broad tail."><figcaption>Farmed Atlantic salmon, photographed above water for the ScaleLossDataSet.</figcaption></figure>
+      <figure><img id="reference-model" data-src="model-poster.webp" width="1120" height="440" alt="The illustrated salmon faces left, with its gill cover behind the eye and two fins visible along its back."><figcaption>The reconstruction shows the same landmarks at an independently chosen scale.</figcaption></figure>
+    </div>
+    <p class="photo-credit">Fjorden et al., ScaleLossDataSet, © 2024–2026 SINTEF and contributors. The photograph is cropped. The dataset documents a different group of fish from the Stulaigh case.</p>
+    <p class="photo-links"><a href="https://doi.org/10.5281/zenodo.23914622" rel="noreferrer" target="_blank">Dataset</a> <a href="https://doi.org/10.1117/12.3055209" rel="noreferrer" target="_blank">Related publication</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a></p>
+    <p class="photo-credit">The model’s skin includes detail adapted from Talha Laique’s Atlantic salmon photographs at NMBU. The artist cropped and resampled the detail, adjusted the lighting and blended it with the illustrated skin.</p>
+    <p class="photo-links"><a href="https://doi.org/10.5281/zenodo.21373695" rel="noreferrer" target="_blank">Laique’s source photographs</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a></p>
+  </dialog>
+  <dialog id="evidence" aria-labelledby="evidence-title">
+    <div class="drawer-head"><p class="overline">Evidence note</p><button class="close" type="button" aria-label="Close evidence note">×</button></div>
+    <h2 id="evidence-title"></h2><p id="evidence-copy"></p><ul id="evidence-sources" class="citations"></ul>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title"><div class="drawer-head"><h2 id="film-title">Review animatic</h2><button class="close" type="button" aria-label="Close film player">×</button></div><video id="movie" controls playsinline preload="none"><track id="film-captions" kind="captions" srclang="en" label="English"></video>
+    <div id="mobile-player" hidden>
+      <p id="readable-caption" aria-label="Current English caption"></p>
+      <div class="screen-actions"><button type="button" id="film-fullscreen">Full screen</button><a id="film-direct" target="_blank" rel="noreferrer">Open full-size video ↗</a></div>
+    </div><p class="transcript-link"><a id="film-transcript" href="../film/outputs/animatic-transcript.md" target="_blank" rel="noreferrer">Read the transcript ↗</a> · <a href="../film/outputs/proof.mp4" target="_blank" rel="noreferrer">Watch the 18-second proof ↗</a><span id="animatic-link" hidden> · <a href="../film/outputs/animatic.mp4" target="_blank" rel="noreferrer">Watch the review animatic ↗</a></span></p></dialog>
+  <div id="startup" class="wrap" role="status"></div>
+</body>
+</html>

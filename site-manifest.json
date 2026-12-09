@@ -1,0 +1,141 @@
+{
+  "files": {
+    "film/outputs/animatic-transcript.md": {
+      "bytes": 7903,
+      "sha256": "301351fc1889de4e57cf583eb7981882d80af7eb8888dedb2a767768029da921"
+    },
+    "film/outputs/animatic.mp4": {
+      "bytes": 13747014,
+      "sha256": "c7c4903c44785edaba694c01036ae187c82b23138abf5ae345f3450f717d4b2a"
+    },
+    "film/outputs/animatic.vtt": {
+      "bytes": 3123,
+      "sha256": "5c0743ce4f43690a831e74d7b37207e4be8b72945698d7c0eb3172252a91748c"
+    },
+    "film/outputs/proof.mp4": {
+      "bytes": 2356277,
+      "sha256": "265e7a7ae16c9a5aeea390dda8b168ca8ddcb5c5a84cc2c2c70e44ed98130408"
+    },
+    "research/assets/d02-fig2.jpg": {
+      "bytes": 347856,
+      "sha256": "4c50aba53e5869e477924ee8a34880bab2979be030db2220f546b696e935a08d"
+    },
+    "research/assets/salmon-reference/fjorden-IMG_4506-lateral.webp": {
+      "bytes": 1853618,
+      "sha256": "3928fb0d3032b45475fa19b52e0142fd9e49a42e566fc9a560407672191305f1"
+    },
+    "research/sources.json": {
+      "bytes": 11230,
+      "sha256": "2c3f6495e9e67b2cf44eea661fe96af870acfaa55565e39ab6cdb189213aee08"
+    },
+    "scroll/atlas.js": {
+      "bytes": 38387,
+      "sha256": "07e6ace2d159756344236a221f3abfe96816cf3511e1d412a625ac90e25ca9fd"
+    },
+    "scroll/economics.js": {
+      "bytes": 14102,
+      "sha256": "202fc3dac47fb63616d751dc3d65c19161833ac9b1e6e3726be8bbb5f854f4ab"
+    },
+    "scroll/index.html": {
+      "bytes": 24402,
+      "sha256": "49a29c9d743acf39a517aa9863bd8da6882b5f1802d012257276fb556ad03e7c"
+    },
+    "scroll/industry.js": {
+      "bytes": 9405,
+      "sha256": "74cd570e515ce6fc0d7b3d56da05753afcb1c6e6dd26b55901ecdcbfb24def16"
+    },
+    "scroll/inspection.js": {
+      "bytes": 3368,
+      "sha256": "cf3e2f5abaad177eb342a67c5fd3eb24acb1057d45c47ebae494540baaa90494"
+    },
+    "scroll/journey.js": {
+      "bytes": 10803,
+      "sha256": "0e6160aea650d0c6b1f3fa64d59e179aa3e1fe84017a39d2e9f3071222e3792b"
+    },
+    "scroll/lenses.js": {
+      "bytes": 10423,
+      "sha256": "44ed470a0375caa8fe6d266d7a9d062ed46df71517a30f98087f10867a0de8c0"
+    },
+    "scroll/lite-affected.webp": {
+      "bytes": 41784,
+      "sha256": "06151fb9ba6cb0ccae8cd0bd8b713982b1a494821710546ccc39beda45a47fc8"
+    },
+    "scroll/lite-arches.webp": {
+      "bytes": 50570,
+      "sha256": "53aea8f6246ff114057fe3d80462ee964d2509cca06e4be485ba9d7d3c8b0358"
+    },
+    "scroll/lite-filament.webp": {
+      "bytes": 121164,
+      "sha256": "607cbccb9d9236cd7de9db0c5e5b25aaa2e991c5fb7e9631178ff034839f0433"
+    },
+    "scroll/lite-fish.webp": {
+      "bytes": 34710,
+      "sha256": "b7e772209fe3d1a0adb49424b2be95e4fccce7da3511b563886b41ae38163d1d"
+    },
+    "scroll/lite-healthy-comparison.webp": {
+      "bytes": 44786,
+      "sha256": "6013b7c67b4d26195231b93248a61526846fa68c0074765ad70454260fb9361f"
+    },
+    "scroll/lite-healthy.webp": {
+      "bytes": 36312,
+      "sha256": "c17ff741c987e3979f1511d64df78ec5aa7e37ea335d975393e914070dfe3a73"
+    },
+    "scroll/lite-hero.webp": {
+      "bytes": 40646,
+      "sha256": "9c7ee5faf35684cb3e14cb5d266437b70d0327e9188e1b0d537b3580a34c7983"
+    },
+    "scroll/lite-operculum.webp": {
+      "bytes": 58144,
+      "sha256": "860ae88d2f58481bde9ba7738f7ab4349059541764bb86c8ddbf9fac086ddf29"
+    },
+    "scroll/lite-plates.json": {
+      "bytes": 1533,
+      "sha256": "922574650fda42cdb93ebe3f01c9def28de0321ee023be0b3bb50f5ee7c01a7a"
+    },
+    "scroll/model-poster.webp": {
+      "bytes": 67086,
+      "sha256": "d1647d701000db6b01f52d27a182cc7cb5d4d83981eb4c4bd441052825872333"
+    },
+    "scroll/plates.js": {
+      "bytes": 11613,
+      "sha256": "1826e6e9c1ba4885bae8883bdc3b5914d8f426dfdb399eeb4a9f59d0ba05d1d7"
+    },
+    "scroll/story.css": {
+      "bytes": 24740,
+      "sha256": "7a0d9d70e99a733e46d416cce7463cdf1862d0e92c292a1d047ddb3d706db20a"
+    },
+    "scroll/story.js": {
+      "bytes": 27209,
+      "sha256": "69c91a67a3d166a127fac6c588903e1a8e0cf1c6858540e15b1cecc30a76fef8"
+    },
+    "scroll/vendor/three-0.185.1/LICENSE": {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "scroll/vendor/three-0.185.1/three.core.min.js": {
+      "bytes": 385386,
+      "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
+    },
+    "scroll/viewer.js": {
+      "bytes": 56015,
+      "sha256": "c2ef8f7f325d7737168e0857f9db3562798ac6e605902122395410dbb5df49e3"
+    },
+    "shared/exploration.json": {
+      "bytes": 6014,
+      "sha256": "bc940efea0d827c989c1aa3f1f0b0d117511643a8b6f148d70bca7edffeb2a17"
+    },
+    "shared/salmon.glb": {
+      "bytes": 11188784,
+      "sha256": "8dad06cdccda9074e1c1410997e16466f016f84bb28e9e234b2e202f30bfb553"
+    },
+    "shared/story.json": {
+      "bytes": 4910,
+      "sha256": "127ea96c348e57a0939f645a7b470e079f736463e268f5bcf0218fefdd823b38"
+    }
+  },
+  "skipped": [
+    "film/outputs/master/captions.vtt",
+    "film/outputs/master/transcript.md",
+    "film/outputs/master/what-a-salmon-breathes.mp4"
+  ]
+}

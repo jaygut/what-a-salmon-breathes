@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "model": "shared/salmon.glb",
+  "scenes": [
+    {
+      "beat_id": "river",
+      "mode": "habitat",
+      "title": "From river to sea",
+      "scale": "Wild migration",
+      "caption": "Trace the journey of a wild Atlantic salmon from its natal river through the estuary to the sea.",
+      "evidence_label": "Life-history observation",
+      "evidence_note": "NOAA describes the sea-run life cycle of wild Atlantic salmon. The inspection at Stulaigh concerned farmed fish.",
+      "evidence_kinds": [
+        "documented",
+        "illustrative"
+      ],
+      "nodes": [],
+      "controls": [
+        "inspect-habitat"
+      ]
+    },
+    {
+      "beat_id": "breath",
+      "mode": "anatomy",
+      "title": "Inside the gill",
+      "scale": "From gill cover to lamella",
+      "caption": "Step down the scale ladder from the gill cover to the lamellae, then turn a filament to see the plates along its length.",
+      "evidence_label": "Anatomical evidence · Illustration",
+      "evidence_note": "The reconstruction follows the published anatomy. Changes of scale reveal the arches, filaments and lamellae in turn.",
+      "evidence_kinds": [
+        "documented",
+        "illustrative"
+      ],
+      "nodes": [
+        "fish",
+        "arches",
+        "healthy"
+      ],
+      "controls": [
+        "orbit",
+        "zoom",
+        "reset",
+        "hotspots",
+        "scale-ladder"
+      ],
+      "inspection": {
+        "yaw_deg": [
+          -180,
+          180
+        ],
+        "pitch_deg": [
+          -75,
+          75
+        ],
+        "zoom": [
+          0.65,
+          2.8
+        ],
+        "home": {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "zoom": 1
+        }
+      }
+    },
+    {
+      "beat_id": "lesion",
+      "mode": "comparison",
+      "title": "When lamellae fuse",
+      "scale": "One filament in two views",
+      "caption": "Slide the divider along the filament to see where a bridge of tissue closes the space between plates.",
+      "evidence_label": "Published observation · Illustration",
+      "evidence_note": "Published tissue sections show epithelial thickening and focal fusion. The two models reconstruct these features at a common viewing scale.",
+      "evidence_kinds": [
+        "observed",
+        "illustrative"
+      ],
+      "nodes": [
+        "healthy",
+        "affected"
+      ],
+      "controls": [
+        "orbit",
+        "zoom",
+        "reset",
+        "compare",
+        "hotspots"
+      ],
+      "inspection": {
+        "yaw_deg": [
+          -180,
+          180
+        ],
+        "pitch_deg": [
+          -75,
+          75
+        ],
+        "zoom": [
+          0.65,
+          2.8
+        ],
+        "home": {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "zoom": 1
+        }
+      }
+    },
+    {
+      "beat_id": "capacity",
+      "mode": "physiology",
+      "title": "What oxygen use reveals",
+      "scale": "Water, tissue and blood",
+      "caption": "Trace oxygen across the lining, then explore what researchers measured in a separate group of smolts.",
+      "evidence_label": "Measured elsewhere · Welfare inference",
+      "evidence_note": "Bowden and colleagues measured resting oxygen use and tolerance of low oxygen in smolts. Questions about the experience of an individual fish require further observations.",
+      "evidence_kinds": [
+        "measured_elsewhere",
+        "illustrative",
+        "inferred"
+      ],
+      "nodes": [
+        "healthy"
+      ],
+      "controls": [
+        "orbit",
+        "zoom",
+        "reset",
+        "hotspots"
+      ],
+      "inspection": {
+        "yaw_deg": [
+          -180,
+          180
+        ],
+        "pitch_deg": [
+          -75,
+          75
+        ],
+        "zoom": [
+          0.65,
+          2.8
+        ],
+        "home": {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "zoom": 1
+        }
+      }
+    },
+    {
+      "beat_id": "coast",
+      "mode": "locator",
+      "title": "The Stulaigh inspection",
+      "scale": "Outer Hebrides, Scotland",
+      "caption": "Locate Stulaigh off South Uist, follow the dated entries in the 2022 inspection record and see how the event was counted.",
+      "evidence_label": "Inspection observation · Regional context",
+      "evidence_note": "The farm reported losses from gill infections during a period when several agents were detected. The register locates the farm, and the regional model describes the surrounding shelf waters. National production figures describe Scottish farms as a whole. The published cost estimate comes from Tasmania. Establishing the cost at Stulaigh would require financial records from the farm.",
+      "evidence_kinds": [
+        "observed",
+        "regional_context",
+        "measured_elsewhere",
+        "illustrative"
+      ],
+      "nodes": [],
+      "controls": [
+        "map-zoom",
+        "reset",
+        "hotspots",
+        "inspect-record",
+        "inspect-count"
+      ]
+    },
+    {
+      "beat_id": "decision",
+      "mode": "welfare",
+      "title": "Back to the fish",
+      "scale": "The individual animal",
+      "caption": "Bring the fish back into view and consider which observations would help explain what it experienced.",
+      "evidence_label": "Welfare inference · Open questions",
+      "evidence_note": "The inspection gives an account of the event. Individual breathing, behaviour and water measurements taken together could inform a welfare assessment.",
+      "evidence_kinds": [
+        "inferred",
+        "illustrative"
+      ],
+      "nodes": [
+        "fish"
+      ],
+      "controls": [
+        "orbit",
+        "zoom",
+        "reset",
+        "hotspots"
+      ],
+      "inspection": {
+        "yaw_deg": [
+          -180,
+          180
+        ],
+        "pitch_deg": [
+          -75,
+          75
+        ],
+        "zoom": [
+          0.65,
+          2.8
+        ],
+        "home": {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "zoom": 1
+        }
+      }
+    }
+  ]
+}

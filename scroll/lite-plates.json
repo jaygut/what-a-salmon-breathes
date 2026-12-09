@@ -1,0 +1,87 @@
+{
+  "width": 720,
+  "height": 400,
+  "source_sha256": "8dad06cdccda9074e1c1410997e16466f016f84bb28e9e234b2e202f30bfb553",
+  "plates": {
+    "hero": {
+      "file": "lite-hero.webp",
+      "anchors": {
+        "operculum": [
+          160.855,
+          223.17
+        ]
+      }
+    },
+    "fish": {
+      "file": "lite-fish.webp",
+      "anchors": {
+        "operculum": [
+          169.638,
+          215.286
+        ]
+      }
+    },
+    "operculum": {
+      "file": "lite-operculum.webp",
+      "anchors": {
+        "operculum": [
+          339.722,
+          201.772
+        ]
+      }
+    },
+    "arches": {
+      "file": "lite-arches.webp",
+      "anchors": {
+        "arch": [
+          257.626,
+          195.504
+        ],
+        "filament": [
+          371.987,
+          186.055
+        ]
+      }
+    },
+    "filament": {
+      "file": "lite-filament.webp",
+      "anchors": {
+        "arch": [
+          93.85,
+          224.98
+        ],
+        "filament": [
+          363.283,
+          197.519
+        ]
+      }
+    },
+    "healthy": {
+      "file": "lite-healthy.webp",
+      "anchors": {
+        "lamella": [
+          461.152,
+          101.277
+        ]
+      }
+    },
+    "healthy-comparison": {
+      "file": "lite-healthy-comparison.webp",
+      "anchors": {
+        "lamella": [
+          548.221,
+          103.069
+        ]
+      }
+    },
+    "affected": {
+      "file": "lite-affected.webp",
+      "anchors": {
+        "affected-tissue": [
+          445.991,
+          111.214
+        ]
+      }
+    }
+  }
+}
