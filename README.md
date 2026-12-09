@@ -1,6 +1,6 @@
 # What a Salmon Breathes
 
-An illustrated, interactive case study of Atlantic salmon gills, separately measured physiology and the 2022 Stulaigh inspection, with a 150-second review animatic.
+An illustrated, interactive case study of Atlantic salmon gills, separately measured physiology and the 2022 Stulaigh inspection, with the 150-second Full HD film and the earlier review animatic.
 
 **Open the study:** https://jaygut.github.io/what-a-salmon-breathes/
 

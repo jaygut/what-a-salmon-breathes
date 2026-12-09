@@ -12,6 +12,18 @@
       "bytes": 3123,
       "sha256": "5c0743ce4f43690a831e74d7b37207e4be8b72945698d7c0eb3172252a91748c"
     },
+    "film/outputs/master/captions.vtt": {
+      "bytes": 3123,
+      "sha256": "5c0743ce4f43690a831e74d7b37207e4be8b72945698d7c0eb3172252a91748c"
+    },
+    "film/outputs/master/transcript.md": {
+      "bytes": 6432,
+      "sha256": "63dd64fd342af28cbe9eea2ad517f0bdf030b654aa5c02d82795e5dadf6de1b4"
+    },
+    "film/outputs/master/what-a-salmon-breathes.mp4": {
+      "bytes": 26359747,
+      "sha256": "335882ecf611e6879f3d65377ddd324b345dd0436b5e4d9af82e1e6bfa2a116e"
+    },
     "film/outputs/proof.mp4": {
       "bytes": 2356277,
       "sha256": "265e7a7ae16c9a5aeea390dda8b168ca8ddcb5c5a84cc2c2c70e44ed98130408"
@@ -133,9 +145,5 @@
       "sha256": "127ea96c348e57a0939f645a7b470e079f736463e268f5bcf0218fefdd823b38"
     }
   },
-  "skipped": [
-    "film/outputs/master/captions.vtt",
-    "film/outputs/master/transcript.md",
-    "film/outputs/master/what-a-salmon-breathes.mp4"
-  ]
+  "skipped": []
 }
