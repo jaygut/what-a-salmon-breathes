@@ -6,7 +6,7 @@
     },
     "film/outputs/master/transcript.html": {
       "bytes": 12582,
-      "sha256": "7824ce4f0f5117d9bdf5e87d0be102aacb994b4fa049db07d04aa26ef0e04a9c"
+      "sha256": "4d6f46645e866aa6d95dd2b6c49de6ad74edaaa8b3ae05501bd2bc789f04b1db"
     },
     "film/outputs/master/transcript.md": {
       "bytes": 7111,
@@ -46,7 +46,7 @@
     },
     "scroll/index.html": {
       "bytes": 30547,
-      "sha256": "679defed4500b763e3f4d93398ed70a44cdde1d9bafd5fc3c6c35ff90f60d3fd"
+      "sha256": "fd20067f6ad492b36fafcaf21aec995aee2d8847bf51211a91caa4361af42717"
     },
     "scroll/industry.js": {
       "bytes": 9436,
@@ -117,12 +117,12 @@
       "sha256": "fa35569789a73eb284edb82f4d34e589a8794d80d76e24268d9dadd19a5b633a"
     },
     "scroll/story.css": {
-      "bytes": 37353,
-      "sha256": "e7caf3cc3326c8aa2aee5c2bc252cbefde50bac44d919b12816a41612a3fa183"
+      "bytes": 37357,
+      "sha256": "10e41e451aa5b9985a0d668060b84e7a60dc78d072b2e8070d7f641116035576"
     },
     "scroll/story.js": {
-      "bytes": 38577,
-      "sha256": "9d051a9a995c2ad6dd7bc9ace94d9d542d43da85aa7840fec7ead6e1c05d9728"
+      "bytes": 38748,
+      "sha256": "01b9219e1226acceea8d6ed0cf4dfe751e89c90adbaf2928a134c3ed80f7232a"
     },
     "scroll/vendor/three-0.185.1/LICENSE": {
       "bytes": 1081,

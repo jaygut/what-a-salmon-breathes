@@ -130,7 +130,7 @@ input[type=range]{min-width:0;accent-color:var(--accent);height:30px;cursor:poin
 .histology-labels{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .histology-labels span{font:.73rem/1.45 var(--mono);color:var(--ink);padding:.4em .6em;background:var(--soft);border-top:1px solid var(--accent)}
 .histology-labels span:last-child{border-color:#efaba0}
-.histology-window{position:relative;aspect-ratio:800/301;overflow:hidden;width:100%;background:#fbfaf5}
+.histology-window{position:relative;aspect-ratio:800/301;overflow:hidden;width:100%;background:var(--wash)}
 .histology-window img{position:absolute;left:0;top:-100%;width:100%;height:auto}
 .tissue-reference figcaption{font-size:.77rem;color:var(--muted);padding:6px 0}
 .references{display:grid;grid-template-columns:1fr 1.32fr;gap:9%;padding-block:clamp(50px,7vw,115px);border-top:1px solid var(--line)}

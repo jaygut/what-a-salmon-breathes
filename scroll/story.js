@@ -381,6 +381,8 @@ function selectSpot(id) {
   seek(stopTime(id) ?? state.time);
 }
 function setBeat(beat) {
+  // A closed details element defers lazy images until the very last stop.
+  if (beat.id==="breath" || beat.id==="lesion") histology.querySelector("img").loading="eager";
   state.beatId=beat.id; state.hotspotId=null; studyPanel?.reset();
   const scene=sceneFor(beat.id);
   state.comparison=scene.controls.includes("compare") ? "split":"reference";
