@@ -1,4 +1,4 @@
-import { Viewer, sectionPair } from "./viewer.js?v=2-05028d6b";
+import { Viewer, sectionPair } from "./viewer.js?v=2-73033a66";
 import { inspectionPanel } from "./inspection.js?v=2-05028d6b";
 import { enhanceRoute, renderKinds, enhanceLedger } from "./journey.js?v=2-05028d6b";
 

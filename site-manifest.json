@@ -46,7 +46,7 @@
     },
     "scroll/index.html": {
       "bytes": 30547,
-      "sha256": "fd20067f6ad492b36fafcaf21aec995aee2d8847bf51211a91caa4361af42717"
+      "sha256": "d2234dad8765a5028b1b67310547a6e6b17f5beac6d74ca2bbf9531374d4a854"
     },
     "scroll/industry.js": {
       "bytes": 9436,
@@ -122,7 +122,7 @@
     },
     "scroll/story.js": {
       "bytes": 38748,
-      "sha256": "01b9219e1226acceea8d6ed0cf4dfe751e89c90adbaf2928a134c3ed80f7232a"
+      "sha256": "0e1b5703566f9705f971290e30e622e091e5bdee4ff891583482b14d2578e8a2"
     },
     "scroll/vendor/three-0.185.1/LICENSE": {
       "bytes": 1081,
@@ -133,8 +133,8 @@
       "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
     },
     "scroll/viewer.js": {
-      "bytes": 71800,
-      "sha256": "a5c269570a0b9856bb6f7cb48f58804560c85d7a0c1cbad315465dd0fbf9fa8d"
+      "bytes": 126862,
+      "sha256": "73033a66211e2d0ad04c5401e4885052ca54d9e504aa58793cd477336185dba1"
     },
     "scroll/what-a-salmon-breathes.jpg": {
       "bytes": 165337,
