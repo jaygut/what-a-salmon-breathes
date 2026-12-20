@@ -1,7 +1,7 @@
 const habitats = [
-  {key:"river", label:"River", point:[153,85], kind:"Life-history observation", text:"Atlantic salmon hatch and rear in fresh water. Returning adults spawn in rivers.", ids:["L01"]},
-  {key:"estuary", label:"Estuary", point:[381,111], kind:"Life-history observation", text:"Smolts travel through estuarine habitat on their way to sea as their bodies adjust to salt water.", ids:["L01"]},
-  {key:"sea", label:"Sea", point:[514,104], kind:"Life-history observation", text:"Sea-run Atlantic salmon feed and grow at sea before adults return to fresh water to spawn.", ids:["L01"]}
+  {key:"river", label:"River", point:[153,110], kind:"Life-history observation", text:"Atlantic salmon hatch and rear in fresh water. Returning adults spawn in rivers.", ids:["L01"]},
+  {key:"estuary", label:"Estuary", point:[381,130], kind:"Life-history observation", text:"Smolts travel through estuarine habitat on their way to sea as their bodies adjust to salt water.", ids:["L01"]},
+  {key:"sea", label:"Sea", point:[514,126], kind:"Life-history observation", text:"Sea-run Atlantic salmon feed and grow at sea before adults return to fresh water to spawn.", ids:["L01"]}
 ];
 
 const measures = [
@@ -41,7 +41,7 @@ const perspectives = [
 ];
 
 const css = `
-  .wa-lens{--wl-ink:#e5eee8;--wl-muted:#afc9c0;--wl-mint:#9cdbc8;--wl-rule:#39605b;width:100%;min-width:0;margin:1.1rem 0;color:var(--wl-ink)}
+  .wa-lens{--wl-ink:var(--ink);--wl-muted:var(--muted);--wl-mint:var(--accent);--wl-rule:var(--line);width:100%;min-width:0;margin:1.1rem 0;color:var(--wl-ink)}
   .wa-lens fieldset{padding:0;margin:0;min-width:0;border:0}
   .wa-lens legend{padding:0;margin:0 0 .3rem;font:400 clamp(1.2rem,1.7vw,1.65rem)/1.3 var(--serif,Georgia,serif)}
   .wa-lens .wl-choices{display:flex;flex-wrap:wrap;gap:2px 12px;border-bottom:1px solid var(--wl-rule)}
@@ -135,7 +135,7 @@ function addChoice(container, legend, options, onEvidence, onChange) {
 
 function addHabitatPins(container, select) {
   if (container) pinCleanup.get(container)?.();
-  const svg = container?.querySelector("svg[viewBox='0 0 600 222']");
+  const svg = container?.querySelector("svg[viewBox='0 0 600 280']");
   if (!svg) return () => {};
   const figure = svg.closest("figure");
   if (!figure) return () => {};

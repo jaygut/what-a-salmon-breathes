@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -13 52 52">
+  <title>What a Salmon Breathes</title>
+  <rect x="-5" y="-13" width="52" height="52" rx="10" fill="#06161f"/>
+  <path d="M1 20 Q2 12 6 8 M6 21 Q7 10 12 5 M11 22 Q13 10 18 3 M16 22 Q19 10 24 3 M21 22 Q24 10 30 4 M26 21 Q30 10 36 6 M31 20 Q35 12 40 9" stroke="#97e4dd" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+</svg>

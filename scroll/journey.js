@@ -23,18 +23,18 @@ export const LEVELS = [
   },
   {
     key: "arch", label: "Arch & filaments",
-    note: "Beneath the cover, four gill arches on each side carry two rows of filaments apiece. Follow the highlighted arch to see how those filaments sit along its edge.",
+    note: "One of four gill arches on this side of the head. Look along the curved edge for two rows of filaments.",
     ids: ["A01"]
   },
   {
     key: "lamellae", label: "Lamellae",
-    note: "Thin secondary lamellae line each filament. In panel C of the published tissue sections, a 100 µm scale bar shows how closely the plates lie together.",
+    note: "Secondary lamellae line a filament. Compare the gaps with panel C in the next chapter, which has a 100 µm scale bar.",
     ids: ["A01", "D02"]
   },
   {
     key: "exchange", label: "Exchange",
-    note: "Water passes between the plates while blood flows the opposite way inside them. Oxygen crosses the thin lining.",
-    ids: ["A01", "A05"]
+    note: "Oxygen crosses into blood. The oval cells have a nucleus. Arrows show opposite flow directions at an illustrative speed.",
+    ids: ["A01", "A05", "A03"]
   }
 ];
 
@@ -145,6 +145,15 @@ export function enhanceRoute(route, {onEvidence} = {}) {
     note.hidden = !visible;
     inset.hidden = !visible;
     if (!visible || index === current) return;
+    if(!route.dataset.prepared){
+      route.dataset.prepared="yes";
+      ["operculum","arches","healthy"].forEach((name,i)=>{
+        const img=new Image();
+        img.alt="";
+        img.onload=()=>buttons[i].querySelector(".route-thumb").replaceChildren(img);
+        img.src=new URL("./lite-"+name+".webp?v=2-05028d6b",import.meta.url).href;
+      });
+    }
     current = index;
     const level = LEVELS[index];
     noteText.textContent = level.note;

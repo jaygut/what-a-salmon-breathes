@@ -1,14 +1,14 @@
 {
   "width": 720,
   "height": 400,
-  "source_sha256": "8dad06cdccda9074e1c1410997e16466f016f84bb28e9e234b2e202f30bfb553",
+  "source_sha256": "3c4606db01f9814b6239f8ae5312075222a1dddc2465441f694384bfad1d028c",
   "plates": {
     "hero": {
       "file": "lite-hero.webp",
       "anchors": {
         "operculum": [
-          160.855,
-          223.17
+          159.894,
+          224.635
         ]
       }
     },
@@ -16,8 +16,8 @@
       "file": "lite-fish.webp",
       "anchors": {
         "operculum": [
-          169.638,
-          215.286
+          171.076,
+          218.238
         ]
       }
     },
@@ -25,21 +25,25 @@
       "file": "lite-operculum.webp",
       "anchors": {
         "operculum": [
-          339.722,
-          201.772
+          330.727,
+          202.097
         ]
       }
+    },
+    "cutaway": {
+      "file": "lite-cutaway.webp",
+      "anchors": {}
     },
     "arches": {
       "file": "lite-arches.webp",
       "anchors": {
         "arch": [
-          257.626,
-          195.504
+          263.939,
+          192.162
         ],
         "filament": [
-          371.987,
-          186.055
+          367.644,
+          187.683
         ]
       }
     },
@@ -47,12 +51,12 @@
       "file": "lite-filament.webp",
       "anchors": {
         "arch": [
-          93.85,
-          224.98
+          127.814,
+          220.291
         ],
         "filament": [
-          363.283,
-          197.519
+          362.431,
+          197.776
         ]
       }
     },
@@ -60,8 +64,8 @@
       "file": "lite-healthy.webp",
       "anchors": {
         "lamella": [
-          461.152,
-          101.277
+          467.551,
+          104.903
         ]
       }
     },
@@ -69,8 +73,8 @@
       "file": "lite-healthy-comparison.webp",
       "anchors": {
         "lamella": [
-          548.221,
-          103.069
+          489.86,
+          107.962
         ]
       }
     },
@@ -78,8 +82,8 @@
       "file": "lite-affected.webp",
       "anchors": {
         "affected-tissue": [
-          445.991,
-          111.214
+          392.523,
+          115.807
         ]
       }
     }

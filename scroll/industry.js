@@ -28,7 +28,7 @@ const entries = [
 ];
 
 const style = `
-  .wa-record{--wr-ink:#e5eee8;--wr-muted:#afc9c0;--wr-mint:#9cdbc8;--wr-rule:#39605b;width:100%;min-width:0;margin-block:1.4rem;padding-block:.8rem;color:var(--wr-ink)}
+  .wa-record{--wr-ink:var(--ink);--wr-muted:var(--muted);--wr-mint:var(--accent);--wr-rule:var(--line);width:100%;min-width:0;margin-block:1.4rem;padding-block:.8rem;color:var(--wr-ink)}
   .wa-record h3,.wa-record h4,.wa-record p{margin:0}
   .wa-record h3,.wa-record h4{font-family:var(--serif,Georgia,serif);font-weight:400;letter-spacing:-.025em;line-height:1.15}
   .wa-record h3{font-size:clamp(1.6rem,2.2vw,2.35rem)}
@@ -163,7 +163,7 @@ export function renderIndustry(container, {onEvidence, sources} = {}) {
   activate(0);
   container.replaceChildren(section);
   if (sources) linkFolios(section, sources);
-  else fetch(new URL("../research/sources.json", import.meta.url))
+  else fetch(new URL("../research/sources.json?v=2-05028d6b", import.meta.url))
     .then(response => response.ok ? response.json() : null)
     .then(register => linkFolios(section, register))
     .catch(() => {}); // The page numbers and the evidence-drawer controls remain available offline.

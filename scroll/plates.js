@@ -66,7 +66,7 @@ function archPlate(){
     +stroke("M198 182 L139 151 H72","#a7bbb0",1)+label(72,140,"Gill arch")
     +stroke("M402 204 L496 148 H610","#a7bbb0",1)+label(497,138,"Filaments");
 }
-function lamellarPlate(affected,exchange){
+function lamellarPlate(affected){
   let rear="",front="";
   for(let i=0;i<10;i++){
     const x=147+i*45,tip=101+(i%3)*4,drift=11+3*Math.sin(i);
@@ -82,12 +82,7 @@ function lamellarPlate(affected,exchange){
     bridges+=stroke("M237 236Q244 200 253 207M284 188Q295 171 306 183M329 169Q343 153 354 168","#f0c1a6",1.5,'opacity=".7"');
   }
   let callout="";
-  if(exchange){
-    callout=stroke("M295 231 Q301 204 302 157",blood,3)
-      +stroke("M324 190H302m5 -4 -5 4 5 4",oxygen,2)+label(326,184,"O₂")
-      +stroke("M300 152 L240 63 H106",blood,1)+label(106,53,"Blood in tissue")
-      +stroke("M324 145 L400 64 H563",water,1)+label(404,53,"Water in gap");
-  }else if(affected){
+  if(affected){
     callout=stroke("M351 192 L450 70 H609")+label(446,58,"Fused lamellae");
   }else{
     callout=stroke("M385 136 L452 71 H627")+label(450,59,"Secondary lamellae");
@@ -102,7 +97,12 @@ export function plateFor(view,instance=0,comparison=false) {
     affected:"Focal epithelial thickening bridges adjacent lamellae near the filament.",
     exchange:"In this schematic section, water passes between lamellae and blood flows within the tissue."
   }[view];
-  const scene=view==="fish"?fishPlate():view==="arches"?archPlate():lamellarPlate(view==="affected",view==="exchange");
+  // Keep the same direction of flow and the same shapes when graphics are
+  // unavailable. The static section retains one representative tracer phase.
+  const scene=view==="fish"?fishPlate():view==="arches"?archPlate():view==="exchange"?
+    '<g transform="translate(-41 65) scale(.66)">'+lamellarPlate(false)+'</g>'
+      +exchangeSection(false).replace('width="100%" height="100%"','x="396" y="68" width="306" height="250"')
+      :lamellarPlate(view==="affected");
   const scoped=scene.replace(/id="([\w-]+)"/g,'id="$1-'+instance+'"').replace(/url\(#([\w-]+)\)/g,'url(#$1-'+instance+')');
   const shift=comparison?67:0;
   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="'+description+'" width="100%" height="100%"><g transform="translate('+shift+' 0)">'+scoped+'</g></svg>';
@@ -110,29 +110,71 @@ export function plateFor(view,instance=0,comparison=false) {
 }
 export const plateAnchors={
   fish:{operculum:[151,223]},arches:{arch:[208,261],filament:[384,149]},
-  healthy:{lamella:[386,197]},affected:{"affected-tissue":[349,208]},exchange:{oxygen:[323,190]}
+  healthy:{lamella:[386,197]},affected:{"affected-tissue":[349,208]},exchange:{oxygen:[232,172]}
 };
+// This cutaway has its own projection. Distances and travelling marks are
+// illustrative. The opposing directions and oval nucleated cells follow A05/A03.
 export function exchangeSection(compact) {
-  const width=compact?440:270,height=compact?88:175;
-  const left=compact?103:32,right=width-(compact?27:24),top=compact?21:57,bottom=compact?64:122;
-  const mid=(top+bottom)/2, x=left+(right-left)*.57, thickness=compact?12:17;
-  const field=(y,c,edge)=>shape('M'+(left-7)+' '+(y-thickness)+' Q'+x+' '+(y-thickness-4)+' '+(right+5)+' '+(y-thickness+1)+'V'+(y+thickness)+' Q'+x+' '+(y+thickness-3)+' '+(left-7)+' '+(y+thickness)+'Z',c,edge,.8);
-  const arrow=(a,b,y,c)=>stroke('M'+a+' '+y+'H'+b+'m'+(a<b?-6:6)+' -3.8l'+(a<b?6:-6)+' 3.8 '+(a<b?-6:6)+' 3.8',c,1.6);
-  const tracer=(a,b,phase,color,rx,ry)=>'<ellipse data-start="'+a+'" data-end="'+b+'" data-phase="'+phase+'" rx="'+rx+'" ry="'+ry+'" fill="'+color+'" stroke="#15292b" stroke-width=".8"/>';
-  const redCell=phase=>{
-    const a=[right,bottom],b=[left,bottom];
-    return tracer(a,b,phase,blood,6.3,3.4)+tracer(a,b,phase,"#743c4b",2.6,1.45);
+  const w=compact?360:278, h=compact?86:226;
+  const a=compact?75:18, b=w-14, y=compact?19:61, z=compact?66:153;
+  const gap=compact?16:31, mid=(y+z)/2, x=a+(b-a)*.57;
+  const cellW=compact?7.5:10, cellH=compact?4.6:6.2;
+  const title=compact
+    ?label(a-13,y+5,"Water","end",15)+label(a-13,z+5,"Blood","end",15)
+    :label(a,16,"Water between plates","start",16)+label(a,209,"Blood inside a plate","start",16);
+  const tracer=(start,end,phase,c,rx,ry,border=c)=>{
+    const point=start.map((v,i)=>v+((phase+.35)%1)*(end[i]-v));
+    return `<ellipse cx="${point[0]}" cy="${point[1]}" data-start="${start}" data-end="${end}" data-phase="${phase}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${border}" stroke-width=".65"/>`;
   };
-  const text=compact?label(left-17,top+5,"Water","end",17)+label(left-17,bottom+5,"Blood","end",17)
-    :label(left-2,26,"Water between plates","start",16)+label(left-2,159,"Blood inside plate","start",16);
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" width="100%" height="100%" role="img" aria-label="Schematic lamellar section. Water and blood flow on opposite sides of the lining. Dissolved oxygen crosses it into blood. Illustrated red cells are flattened ovals with a central nucleus.">'
-    +field(top,"#103b40","#3c7275")+field(bottom,"#543138","#975f60")
-    +stroke('M'+(left-6)+' '+mid+'Q'+x+' '+(mid-4)+' '+(right+5)+' '+mid,"#c8977d",3.4)
-    +arrow(left,right,top,water)+arrow(right,left,bottom,blood)
-    +stroke('M'+x+' '+(top+3)+'V'+(bottom-3)+'m-4 -6l4 6 4 -6',oxygen,2)
-    +'<rect x="'+(x+8)+'" y="'+(mid-11)+'" width="27" height="19" rx="3" fill="#13292b"/>'
-    +label(x+9,mid+4,"O₂","start",15)+text
-    +tracer([left,top],[right,top],.04,water,3.2,3.2)+tracer([left,top],[right,top],.55,water,3.2,3.2)
-    +redCell(.18)+redCell(.69)
-    +tracer([x,top+3],[x,bottom-3],.34,oxygen,3.3,3.3)+'</svg>';
+  const redCell=(phase,offset)=>{
+    const s=[b-cellW,z+offset], e=[a+cellW,z+offset];
+    return tracer(s,e,phase,"url(#cell-halo)",cellW,cellH,"#fdb9a7")
+      +tracer(s,e,phase,"#762d45",cellW*.42,cellH*.46,"#ca656b");
+  };
+  const passage=(centre,paint,edge)=>
+    shape(`M${a-4} ${centre-gap}q${(b-a)*.29} -3 ${(b-a)*.56} 0T${b+4} ${centre-gap}v${2*gap}q${-(b-a)*.35} 3 ${-(b-a)*.58} 0T${a-4} ${centre+gap}Z`,paint,edge,.7);
+  const arrow=(start,end,level,c)=>{
+    const dir=Math.sign(end-start);
+    return stroke(`M${start} ${level}H${end}m${-7*dir} -4l${7*dir} 4 ${-7*dir} 4`,c,1.5);
+  };
+  const ripples=Array.from({length:5},(_,i)=>stroke(
+    `M${a+3} ${y+gap*(i-2)*.34}q35 -4 63 0t60 0t54 0T${b-3} ${y+gap*(i-2)*.34}`,
+    water,.75,'opacity=".20"')).join("");
+  const lining=Array.from({length:9},(_,i)=>{
+    const centre=a+(b-a)*(i+.5)/9;
+    return ellipse(centre,mid+Math.cos(i*1.3)*1.5,5,compact?1.7:2.9,"#7b4752",'opacity=".68"');
+  }).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}" role="img"
+    aria-label="Schematic of oxygen crossing the thin lining between water and blood. Water flows to the right. Blood carrying oval red cells flows to the left.">
+    <defs>
+      <linearGradient id="water-section" x2="0" y2="1">
+        <stop stop-color="#123e50"/><stop offset=".5" stop-color="#1e646f"/><stop offset="1" stop-color="#123744"/>
+      </linearGradient>
+      <linearGradient id="blood-section" x2="0" y2="1">
+        <stop stop-color="#512636"/><stop offset=".5" stop-color="#873c4b"/><stop offset="1" stop-color="#452534"/>
+      </linearGradient>
+      <linearGradient id="lining-section" x2="0" y2="1">
+        <stop stop-color="#f4b09f"/><stop offset=".5" stop-color="#cf887f"/><stop offset="1" stop-color="#87424e"/>
+      </linearGradient>
+      <radialGradient id="cell-halo" cx=".36" cy=".24" r=".8">
+        <stop stop-color="#ffd1b8"/><stop offset=".47" stop-color="#ff917d"/><stop offset="1" stop-color="#ac4552"/>
+      </radialGradient>
+    </defs>
+    ${title}
+    ${passage(y,"url(#water-section)","#579495")}${ripples}
+    ${passage(z,"url(#blood-section)","#aa6868")}
+    <g transform="translate(0 ${mid}) scale(1 .39) translate(0 ${-mid})">${passage(mid,"url(#lining-section)","#fac7b8")}</g>
+    ${lining}
+    ${tracer([a,y-2],[b,y-2],.04,water,3.4,2)}
+    ${tracer([a,y+4],[b,y+4],.58,"#baf4e7",2.8,1.6)}
+    ${redCell(.16,2)}${redCell(.43,-4)}${redCell(.76,1)}
+    <g class="flow-arrows">
+      ${arrow(a+6,b-4,y-gap*.57,water)}
+      ${arrow(b-4,a+6,z+gap*.6,blood)}
+      ${stroke('M'+x+' '+(y+1)+'V'+(z-2)+'m-4 -6l4 6 4 -6',oxygen,1.7)}
+    </g>
+    <rect x="${x+6}" y="${mid-10}" width="28" height="19" rx="2" fill="#112833"/>
+    ${label(x+10,mid+4,"O₂","start",15)}
+    ${tracer([x,y],[x,z],.32,oxygen,3.8,3.8,"#724923")}
+  </svg>`;
 }

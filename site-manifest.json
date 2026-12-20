@@ -1,32 +1,28 @@
 {
   "files": {
-    "film/outputs/animatic-transcript.md": {
-      "bytes": 7903,
-      "sha256": "301351fc1889de4e57cf583eb7981882d80af7eb8888dedb2a767768029da921"
-    },
-    "film/outputs/animatic.mp4": {
-      "bytes": 13747014,
-      "sha256": "c7c4903c44785edaba694c01036ae187c82b23138abf5ae345f3450f717d4b2a"
-    },
-    "film/outputs/animatic.vtt": {
-      "bytes": 3123,
-      "sha256": "5c0743ce4f43690a831e74d7b37207e4be8b72945698d7c0eb3172252a91748c"
-    },
     "film/outputs/master/captions.vtt": {
       "bytes": 3123,
       "sha256": "5c0743ce4f43690a831e74d7b37207e4be8b72945698d7c0eb3172252a91748c"
     },
+    "film/outputs/master/transcript.html": {
+      "bytes": 12582,
+      "sha256": "7824ce4f0f5117d9bdf5e87d0be102aacb994b4fa049db07d04aa26ef0e04a9c"
+    },
     "film/outputs/master/transcript.md": {
-      "bytes": 6432,
-      "sha256": "63dd64fd342af28cbe9eea2ad517f0bdf030b654aa5c02d82795e5dadf6de1b4"
+      "bytes": 7111,
+      "sha256": "71180d4ac3e05e09c9efb1e1e57bd43855c754c917f53d1910545a98ebdfa3f0"
     },
     "film/outputs/master/what-a-salmon-breathes.mp4": {
-      "bytes": 26359747,
-      "sha256": "335882ecf611e6879f3d65377ddd324b345dd0436b5e4d9af82e1e6bfa2a116e"
+      "bytes": 74019442,
+      "sha256": "859e0347526f531ee4483e80f17f30df9faf32e755773b13318ac60e5dacb2d1"
     },
     "film/outputs/proof.mp4": {
-      "bytes": 2356277,
-      "sha256": "265e7a7ae16c9a5aeea390dda8b168ca8ddcb5c5a84cc2c2c70e44ed98130408"
+      "bytes": 11714875,
+      "sha256": "1ed145cb6d5edb13da8b5bb26c61ae47286bb7ebef0771317c9a18322bfcb55d"
+    },
+    "film/outputs/proof.vtt": {
+      "bytes": 385,
+      "sha256": "5bd8b9d96ba5a4d68429db1a5e25b044e0e0cbc27236f78ff63c02d5fe4a3d6f"
     },
     "research/assets/d02-fig2.jpg": {
       "bytes": 347856,
@@ -41,84 +37,92 @@
       "sha256": "2c3f6495e9e67b2cf44eea661fe96af870acfaa55565e39ab6cdb189213aee08"
     },
     "scroll/atlas.js": {
-      "bytes": 38387,
-      "sha256": "07e6ace2d159756344236a221f3abfe96816cf3511e1d412a625ac90e25ca9fd"
+      "bytes": 41422,
+      "sha256": "3a5dd20fd29e6b17deb87fefa696687fe14b0f9bcf0edd9f3020b864f3c0d0e2"
     },
     "scroll/economics.js": {
-      "bytes": 14102,
-      "sha256": "202fc3dac47fb63616d751dc3d65c19161833ac9b1e6e3726be8bbb5f854f4ab"
+      "bytes": 14592,
+      "sha256": "7f93dbe50999ced0e72cd4a936a4a23f7e8cc2ecc85142aa1253ccf72650388a"
     },
     "scroll/index.html": {
-      "bytes": 24402,
-      "sha256": "49a29c9d743acf39a517aa9863bd8da6882b5f1802d012257276fb556ad03e7c"
+      "bytes": 30547,
+      "sha256": "679defed4500b763e3f4d93398ed70a44cdde1d9bafd5fc3c6c35ff90f60d3fd"
     },
     "scroll/industry.js": {
-      "bytes": 9405,
-      "sha256": "74cd570e515ce6fc0d7b3d56da05753afcb1c6e6dd26b55901ecdcbfb24def16"
+      "bytes": 9436,
+      "sha256": "3aea9373ade2790817a65e48ada8da35adff96c16b161320cab5a3ccea8159b6"
     },
     "scroll/inspection.js": {
-      "bytes": 3368,
-      "sha256": "cf3e2f5abaad177eb342a67c5fd3eb24acb1057d45c47ebae494540baaa90494"
+      "bytes": 4502,
+      "sha256": "35629eb10a78d23d158386957ac54aea3f0ea9281f6110135e669ac2f3d68c50"
     },
     "scroll/journey.js": {
-      "bytes": 10803,
-      "sha256": "0e6160aea650d0c6b1f3fa64d59e179aa3e1fe84017a39d2e9f3071222e3792b"
+      "bytes": 11093,
+      "sha256": "d0f7686b728dab106f3feb3f437331c70b2f6488e7d1cf2f9b133b2118275bc3"
     },
     "scroll/lenses.js": {
-      "bytes": 10423,
-      "sha256": "44ed470a0375caa8fe6d266d7a9d062ed46df71517a30f98087f10867a0de8c0"
+      "bytes": 10442,
+      "sha256": "7c4058ef946d334d4908fdc18c8c63ec78d34a54fdcd6104c2675f9a739b0f08"
     },
     "scroll/lite-affected.webp": {
-      "bytes": 41784,
-      "sha256": "06151fb9ba6cb0ccae8cd0bd8b713982b1a494821710546ccc39beda45a47fc8"
+      "bytes": 123576,
+      "sha256": "33cbf39771fe76d70b848bc60bbb0824c96febc442c1f32eaaeaa5e60927e32e"
     },
     "scroll/lite-arches.webp": {
-      "bytes": 50570,
-      "sha256": "53aea8f6246ff114057fe3d80462ee964d2509cca06e4be485ba9d7d3c8b0358"
+      "bytes": 118760,
+      "sha256": "3fadb7439d5ca8bf43500e8e0c4012ed61c8512c931384e8dcaf86f6748cb973"
+    },
+    "scroll/lite-cutaway.webp": {
+      "bytes": 195428,
+      "sha256": "bdc6e20548a2f6b792b18ae0dadb7a1c070ef4ef976876f8fbdcbc4b3c889f01"
     },
     "scroll/lite-filament.webp": {
-      "bytes": 121164,
-      "sha256": "607cbccb9d9236cd7de9db0c5e5b25aaa2e991c5fb7e9631178ff034839f0433"
+      "bytes": 221210,
+      "sha256": "9ff8e7c6e9a5ce886c290f417bb120c2c39d145de700c0c439e2f0985590817e"
     },
     "scroll/lite-fish.webp": {
-      "bytes": 34710,
-      "sha256": "b7e772209fe3d1a0adb49424b2be95e4fccce7da3511b563886b41ae38163d1d"
+      "bytes": 114162,
+      "sha256": "a428ed8518e8c3d925dd926383ed5f4ee3def415169a11b38c8a064e81898cb4"
     },
     "scroll/lite-healthy-comparison.webp": {
-      "bytes": 44786,
-      "sha256": "6013b7c67b4d26195231b93248a61526846fa68c0074765ad70454260fb9361f"
+      "bytes": 123966,
+      "sha256": "2ada0f9894dd9919e1a593cfbd0827a60330bb0f2c519eaae2771bfe1f168f22"
     },
     "scroll/lite-healthy.webp": {
-      "bytes": 36312,
-      "sha256": "c17ff741c987e3979f1511d64df78ec5aa7e37ea335d975393e914070dfe3a73"
+      "bytes": 143832,
+      "sha256": "994960021d20ef737f005692189198b082e18631b2bc157078b78e696ed27a5d"
     },
     "scroll/lite-hero.webp": {
-      "bytes": 40646,
-      "sha256": "9c7ee5faf35684cb3e14cb5d266437b70d0327e9188e1b0d537b3580a34c7983"
+      "bytes": 128082,
+      "sha256": "fdde25d37cd99a3c74fafe9fe6ff4207f6791d41bf81799d60f0c03c64c07308"
     },
     "scroll/lite-operculum.webp": {
-      "bytes": 58144,
-      "sha256": "860ae88d2f58481bde9ba7738f7ab4349059541764bb86c8ddbf9fac086ddf29"
+      "bytes": 175250,
+      "sha256": "9e6a89d855d9ae5745448a3049d5f183fb7494b7494997693b15ccad4ab868ef"
     },
     "scroll/lite-plates.json": {
-      "bytes": 1533,
-      "sha256": "922574650fda42cdb93ebe3f01c9def28de0321ee023be0b3bb50f5ee7c01a7a"
+      "bytes": 1615,
+      "sha256": "c9e8246e34d083330e4cf4282cc917021b5a488a4aa463b2224fd57610c6d2cd"
+    },
+    "scroll/mark.svg": {
+      "bytes": 395,
+      "sha256": "74df6668ddf330529be87007ae9d638f61321a6980077930a215108145954b95"
     },
     "scroll/model-poster.webp": {
-      "bytes": 67086,
-      "sha256": "d1647d701000db6b01f52d27a182cc7cb5d4d83981eb4c4bd441052825872333"
+      "bytes": 49150,
+      "sha256": "caf9085dc7809ed6e0461b5a5ce04edf1095abf73584e7b90ead3d794e636770"
     },
     "scroll/plates.js": {
-      "bytes": 11613,
-      "sha256": "1826e6e9c1ba4885bae8883bdc3b5914d8f426dfdb399eeb4a9f59d0ba05d1d7"
+      "bytes": 13318,
+      "sha256": "fa35569789a73eb284edb82f4d34e589a8794d80d76e24268d9dadd19a5b633a"
     },
     "scroll/story.css": {
-      "bytes": 24740,
-      "sha256": "7a0d9d70e99a733e46d416cce7463cdf1862d0e92c292a1d047ddb3d706db20a"
+      "bytes": 37353,
+      "sha256": "e7caf3cc3326c8aa2aee5c2bc252cbefde50bac44d919b12816a41612a3fa183"
     },
     "scroll/story.js": {
-      "bytes": 27205,
-      "sha256": "b17f532ffbb8dd9f43c0792aec42efbf09b95ebb0d57e4d1a2c120bec42694f4"
+      "bytes": 38577,
+      "sha256": "9d051a9a995c2ad6dd7bc9ace94d9d542d43da85aa7840fec7ead6e1c05d9728"
     },
     "scroll/vendor/three-0.185.1/LICENSE": {
       "bytes": 1081,
@@ -129,20 +133,36 @@
       "sha256": "05b2609338c76cd65daf74f3ac515bc9a5045e1b3b33edc07d8c9bd55250fa90"
     },
     "scroll/viewer.js": {
-      "bytes": 56015,
-      "sha256": "c2ef8f7f325d7737168e0857f9db3562798ac6e605902122395410dbb5df49e3"
+      "bytes": 71800,
+      "sha256": "a5c269570a0b9856bb6f7cb48f58804560c85d7a0c1cbad315465dd0fbf9fa8d"
+    },
+    "scroll/what-a-salmon-breathes.jpg": {
+      "bytes": 165337,
+      "sha256": "b0e90dc5bebc86f2c886b678c18d3b76533d107cbf19fe80fee96c46f60f1a11"
+    },
+    "shared/branchial.glb": {
+      "bytes": 1702456,
+      "sha256": "f6f8f4bbcc46b6df4cbc0d07797884fe8fe67a9df810ed747e135f6dda656878"
     },
     "shared/exploration.json": {
       "bytes": 6014,
       "sha256": "bc940efea0d827c989c1aa3f1f0b0d117511643a8b6f148d70bca7edffeb2a17"
     },
+    "shared/exterior.glb": {
+      "bytes": 5116692,
+      "sha256": "7b6fe614caffb9092d046dd5f416e1a35f5c7191cab7921d532e4a71e73304e1"
+    },
     "shared/salmon.glb": {
-      "bytes": 11188784,
-      "sha256": "8dad06cdccda9074e1c1410997e16466f016f84bb28e9e234b2e202f30bfb553"
+      "bytes": 14674380,
+      "sha256": "3c4606db01f9814b6239f8ae5312075222a1dddc2465441f694384bfad1d028c"
     },
     "shared/story.json": {
-      "bytes": 4910,
-      "sha256": "127ea96c348e57a0939f645a7b470e079f736463e268f5bcf0218fefdd823b38"
+      "bytes": 4911,
+      "sha256": "6ddc1f3465a42806c9c9af902a051ea0293beeaf5894c3df9796251c1f13b623"
+    },
+    "shared/tissue.glb": {
+      "bytes": 5734832,
+      "sha256": "ba2d6c7e725c449501e71c49cb9c5205dd3efc115e9a25c27eb6d014be9975b3"
     }
   },
   "skipped": []

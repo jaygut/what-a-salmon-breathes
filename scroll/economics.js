@@ -2,7 +2,7 @@
 // and the industry context that comes from other sources, places or years.
 // Figures come only from the evidence register; this module never derives a monetary value.
 
-import { KINDS } from "./journey.js";
+import { KINDS } from "./journey.js?v=2-05028d6b";
 
 const TOTAL = 42073, BLOCK = 1000, GRID_W = 40;
 
@@ -71,7 +71,7 @@ function drawField(canvas, {progress = 1, marked = false} = {}) {
   const width = canvas.clientWidth;
   if (!width) return null;
   const narrow = width < 420;
-  const columns = narrow ? 6 : 9, gap = narrow ? 6 : 7;
+  const columns = narrow ? 6 : 7, gap = narrow ? 6 : 7;
   const blocks = Math.ceil(TOTAL / BLOCK);
   const pitch = (width - gap * (columns - 1)) / columns / GRID_W;
   const blockH = Math.ceil(BLOCK / GRID_W) * pitch;
@@ -79,8 +79,8 @@ function drawField(canvas, {progress = 1, marked = false} = {}) {
   // The last row may hold only the partial block of 73; end the canvas where its points end.
   const lastRow = [...Array(blocks).keys()].filter(b => Math.floor(b / columns) === rows - 1);
   const lastDepth = Math.max(...lastRow.map(b => Math.ceil(Math.min(BLOCK, TOTAL - b * BLOCK) / GRID_W))) * pitch;
-  const height = Math.ceil((rows - 1) * (blockH + gap) + lastDepth);
-  const density = Math.min(devicePixelRatio || 1, 2);
+  const height = Math.ceil((rows - 1) * (blockH + gap) + lastDepth) + 9;
+  const density = Math.min(3,Math.max(2,devicePixelRatio || 1));
   if (canvas.height !== Math.round(height * density) || canvas.width !== Math.round(width * density)) {
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
@@ -92,7 +92,7 @@ function drawField(canvas, {progress = 1, marked = false} = {}) {
   ctx.clearRect(0, 0, width, height);
   const dot = Math.max(.55, pitch * .7);
   const shown = Math.round(TOTAL * progress);
-  ctx.fillStyle = "rgba(190,214,203,.88)";
+  ctx.fillStyle = "rgba(153,225,217,.84)";
   let drawn = 0, mark = null;
   for (let b = 0; b < blocks && drawn < shown; b++) {
     const x0 = (b % columns) * (GRID_W * pitch + gap), y0 = Math.floor(b / columns) * (blockH + gap);
@@ -100,7 +100,7 @@ function drawField(canvas, {progress = 1, marked = false} = {}) {
     for (let i = 0; i < count; i++) {
       const x = x0 + (i % GRID_W) * pitch, y = y0 + Math.floor(i / GRID_W) * pitch;
       ctx.fillRect(x, y, dot, dot);
-      if (b === 27 && i === 517) mark = [x + dot / 2, y + dot / 2];
+      if (b*BLOCK+i===TOTAL-1) mark = [x + dot / 2, y + dot / 2];
     }
     drawn += count;
   }
@@ -143,7 +143,16 @@ export function renderCount(container, {onEvidence, onReturn, reducedMotion = ()
   markButton.setAttribute("aria-pressed", "false");
   const returnButton = make("button", "wc-action", "Return to one fish ↓");
   returnButton.type = "button";
-  const one = make("p", "wc-one", "The marked point represents one fish in the two-week total. Its individual history remains unknown. Inspectors selected five moribund fish during the later visit on 7 September.");
+  const one = make("div", "wc-one");
+  const inset=make("div","wc-inset");
+  inset.setAttribute("aria-hidden","true");
+  const cluster=make("span","wc-cluster");
+  const remainder=TOTAL%BLOCK;
+  for(let i=0;i<remainder;i++)cluster.append(make("i"));
+  const model=new Image();
+  model.alt="";
+  inset.append(cluster,make("span","","→"),model);
+  one.append(make("strong","","One of the final 73 points"),inset,make("p","","This illustration stands for one fish. The record gives a combined count. We cannot identify which fish died first, or what any one fish experienced."));
   one.id = prefix + "-one";
   one.hidden = true;
   markButton.setAttribute("aria-controls", one.id);
@@ -221,6 +230,7 @@ export function renderCount(container, {onEvidence, onReturn, reducedMotion = ()
   }
   markButton.addEventListener("click", () => {
     marked = !marked;
+    if(marked && !model.src)model.src=new URL("./lite-fish.webp?v=2-05028d6b",import.meta.url).href;
     markButton.setAttribute("aria-pressed", String(marked));
     one.hidden = !marked;
     cancelAnimationFrame(frame);

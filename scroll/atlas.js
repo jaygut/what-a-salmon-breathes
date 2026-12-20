@@ -52,16 +52,24 @@ function coastalPlate() {
       <svg viewBox="0 0 600 384" role="img" aria-label="Regional map of the western Scottish islands showing Stulaigh on the eastern coast of South Uist.">
         <defs>
           <radialGradient id="wa-sea-tone" cx="48%" cy="50%" r="62%">
-            <stop stop-color="#173535"/><stop offset=".64" stop-color="#0b2225"/><stop offset="1" stop-color="#071719"/>
+            <stop stop-color="#163e4e"/><stop offset=".64" stop-color="#0a2837"/><stop offset="1" stop-color="#06161f"/>
           </radialGradient>
           <linearGradient id="wa-land-tone" x2=".8" y2="1" gradientUnits="objectBoundingBox">
-            <stop stop-color="#496359"/><stop offset="1" stop-color="#233d38"/>
+            <stop stop-color="#688172"/><stop offset="1" stop-color="#2c494a"/>
           </linearGradient>
+          <pattern id="map-grain" patternUnits="userSpaceOnUse" width="6" height="6">
+            <path d="M-2 5L5 -2 M1 8L8 1" stroke="#d7d9b4" opacity=".25" stroke-width=".55"/>
+          </pattern>
+
         </defs>
         <rect width="600" height="384" fill="url(#wa-sea-tone)"/>
         <g class="wa-map-geography">
           <g fill="none" stroke="#46716b" stroke-width=".6" stroke-dasharray="1.4 5">${grid.join("")}</g>
-          <path data-land d="${coastline.map(landPath).join("")}" fill="url(#wa-land-tone)" stroke="#9dc2af" stroke-linejoin="round" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+          <g fill="none" stroke="#9ad2c5" opacity=".15" stroke-linejoin="round">
+            <use href="#map-contour" stroke-width="7" opacity=".35"/><use href="#map-contour" stroke-width="3"/>
+          </g>
+          <path data-land id="map-contour" d="${coastline.map(landPath).join("")}" fill="url(#wa-land-tone)" stroke="#b0cdb6" stroke-linejoin="round" stroke-width=".85" vector-effect="non-scaling-stroke"/>
+          <use href="#map-contour" fill="url(#map-grain)"/>
         </g>
         <g class="wa-map-names" fill="#e5eee8" font-family="Georgia,serif" font-size="19" font-style="italic">
           <g data-label="uist"><path d="M-20 -4h18" fill="none" stroke="#b5cdbd"/><text text-anchor="end" x="-24">South Uist</text></g>
@@ -69,10 +77,14 @@ function coastalPlate() {
           <text data-label="minch" fill="#b2d4c9" text-anchor="middle">Little Minch</text>
         </g>
         <g class="wa-map-mark" stroke="#9cdbc8" fill="#d0f1e3">
-          <circle r="13" fill="#9cdbc8" opacity=".13" stroke="none"/><circle r="7.8" fill="#071719" stroke-width="1.5"/><circle r="3.2"/><path d="M8 0h14" fill="none" stroke-width="1.5"/>
+          <circle r="14" fill="#9cdbc8" fill-opacity=".13" stroke-opacity=".5" stroke-width=".8"/><circle r="7.8" fill="#071719" stroke-width="1.5"/><circle r="3.2"/><path d="M8 0h14" fill="none" stroke-width="1.5"/>
         </g>
         <g fill="#c4dcd1" font-family="system-ui,sans-serif" font-size="15">
-          <text x="566" y="26" text-anchor="middle">N</text><path d="M566 33l-4 12 4-3 4 3z"/>
+          <g transform="translate(565 42)" fill="#e8edd8">
+            <circle r="18" fill="#06161f" fill-opacity=".75" stroke="#a6c4b7" stroke-width=".7"/>
+            <path d="M0 -16L-5 9L0 5L5 9Z M-12 0H12" stroke="#d2e7db" stroke-width=".8"/>
+            <text y="-22" text-anchor="middle">N</text>
+          </g>
           <path class="wa-map-scale-bar" fill="none" stroke="#c4dcd1" stroke-width="2"/>
           <text class="wa-map-scale-text" x="22" y="373"></text>
         </g>
@@ -258,47 +270,78 @@ function enableMap(figure) {
 }
 
 function lifeHistoryPlate() {
+  // A schematic catchment drawn in plan view. The unscaled banks, current lines
+  // and hill hatching are visual guides and describe no specific location.
+  const bankA="M-8 103C22 99 48 135 82 123S124 86 158 103S181 164 222 147S256 93 291 103S306 159 347 133S373 90 410 89S444 59 464 45Q491 29 476 -6";
+  const bankB="M435 287C420 251 468 238 438 224Q435 211 409 181Q383 151 360 158C319 179 308 127 286 121S277 140 229 162S178 131 152 117S126 119 87 135S28 111 -8 115";
+  const water=bankA+"H610V287H435"+bankB.slice("M435 287".length)+"Z";
+  const contour=(path,index,dir)=>`<path d="${path}" transform="translate(${(Math.sin(index*.45)*index).toFixed(1)} ${dir*(3+index*5.5)})"/>`;
+  const slopes=Array.from({length:24},(_,i)=>contour(bankA,i,-1)+contour(bankB,i,1)).join("");
+  let seed=913;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  const flecks=Array.from({length:200},()=>{
+    const x=Math.round(425+random()*180),y=Math.round(random()*285);
+    return `<path d="M${x} ${y}q4 -2 ${3+Math.round(random()*9)} 0"/>`;
+  }).join("");
+  const hatching=Array.from({length:440},()=>{
+    const x=Math.round(random()*460),y=Math.round(random()*284);
+    const dy=Math.round(3+random()*6);
+    return `<path d="M${x} ${y}l-3 ${dy}"/>`;
+  }).join("");
   return `
-    <svg viewBox="0 0 600 222" role="img" aria-label="This illustration follows wild Atlantic salmon from their freshwater nursery through an estuary to the Atlantic, then back to fresh water to spawn.">
+    <svg viewBox="0 0 600 280" role="img" aria-label="A schematic landscape follows wild Atlantic salmon from fresh water through an estuary to the Atlantic, then back to spawn.">
       <defs>
-        <linearGradient id="wa-habitat-land" x1="0" x2="0" y1="0" y2="1">
-          <stop stop-color="#071719"/><stop offset=".48" stop-color="#142d2c"/><stop offset="1" stop-color="#071719"/>
+        <radialGradient id="wa-hills" cx=".37" cy=".28" r=".74"><stop stop-color="#385450"/><stop offset=".55" stop-color="#1b3e40"/><stop offset="1" stop-color="#102830"/></radialGradient>
+        <linearGradient id="wa-habitat-water" x2="1" y2=".37">
+          <stop stop-color="#6fbeb5"/><stop offset=".45" stop-color="#57a9ab"/><stop offset=".78" stop-color="#1f697e"/><stop offset="1" stop-color="#0d344c"/>
         </linearGradient>
-        <linearGradient id="wa-habitat-water" x1="0" x2="1" y1=".15" y2=".72">
-          <stop stop-color="#87c5b4"/><stop offset=".35" stop-color="#59998b"/><stop offset=".66" stop-color="#39786e"/><stop offset="1" stop-color="#173e43"/>
+        <linearGradient id="wa-banks" x2="0" y2="1">
+          <stop stop-color="#001b25" stop-opacity=".7"/><stop offset=".34" stop-color="#112c30" stop-opacity="0"/>
+          <stop offset=".64" stop-color="#112c30" stop-opacity="0"/><stop offset="1" stop-color="#061624" stop-opacity=".85"/>
         </linearGradient>
-        <linearGradient id="wa-bank-light" x1="0" x2="1" y1="0" y2=".5">
-          <stop stop-color="#87bead"/><stop offset=".6" stop-color="#c3e8d9"/><stop offset="1" stop-color="#559286"/>
-        </linearGradient>
+        <clipPath id="wa-water-edge"><path d="${water}"/></clipPath>
       </defs>
-      <rect width="600" height="222" fill="url(#wa-habitat-land)"/>
-      <path d="M0 73C44 75 50 87 83 87S113 63 149 73S179 105 216 104S251 86 278 94S302 113 333 100S371 66 395 67Q424 67 451 45L474 0H600V222H443Q423 173 395 156C366 140 339 120 313 121S257 106 225 117S179 111 151 95S106 99 80 97S26 79 0 81Z" fill="url(#wa-habitat-water)"/>
-      <path d="M0 73C44 75 50 87 83 87S113 63 149 73S179 105 216 104S251 86 278 94S302 113 333 100S371 66 395 67Q424 67 451 45L474 0M0 81C26 79 54 96 80 97S123 79 151 95S193 128 225 117S287 122 313 121S366 140 395 156Q423 173 443 222" fill="none" stroke="url(#wa-bank-light)" stroke-width="1.6"/>
-      <g fill="none" stroke="#b5d9ca" opacity=".6" stroke-width="1.25">
-        <path d="M312 110C342 114 357 103 379 103S412 106 432 88M372 126Q402 130 423 141M451 102q18 5 32-1m18 20q21 6 39-2m-86 26q12 5 26 1"/>
+      <rect width="600" height="280" fill="url(#wa-hills)"/>
+      <g fill="none" stroke="#aac7a4" stroke-width=".7" opacity=".19">${slopes}</g>
+      <g fill="none" stroke="#b7bc91" opacity=".17">${hatching}</g>
+      <g fill="none" stroke="#68aaa6" opacity=".76" stroke-linecap="round">
+        <path stroke-width="2.1" d="M2 229Q22 206 39 213C65 223 54 173 84 179T128 110M191 -5C185 24 217 23 210 41S242 61 259 50S264 82 288 107M315 288C304 262 331 252 312 237S282 205 291 188S317 178 324 158"/>
+        <path d="M16 235Q32 224 31 212M45 159Q52 180 71 181M78 211Q91 179 104 177M155 13Q177 41 210 37M249 -3Q226 26 238 53M282 16Q279 38 263 50M364 255Q336 261 314 241M221 229Q259 199 291 199"/>
       </g>
-      <g fill="#e5eee8" font-family="Georgia,serif" font-size="24">
-        <text x="23" y="47">Fresh water</text><text x="457" y="61">Atlantic</text>
+      <path d="${water}" fill="url(#wa-habitat-water)" stroke="#b8e8d8" stroke-width="1.7"/>
+      <g clip-path="url(#wa-water-edge)" fill="none">
+        <path d="${water}" stroke="#caf5ea" stroke-width="10" opacity=".16"/>
+        <g stroke="#b7ede7" opacity=".32" stroke-width=".8">${flecks}</g>
+        <g stroke="#cdfff1" opacity=".7" stroke-width="1.15">
+          <path d="M-5 107C34 109 56 148 84 129S128 96 154 110S189 171 222 155S259 101 288 111S320 171 355 145S384 107 418 109Q443 113 482 83"/>
+          <path d="M359 145Q385 130 409 141T497 164M387 118Q411 125 426 121T480 115M401 155Q428 177 435 198"/>
+        </g>
       </g>
-      <g fill="none" stroke="#9cdbc8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M265 49Q321 23 380 34m-9-8 10 8-12 5"/>
-        <path d="M379 176Q326 195 265 174m8 9-9-10 13-2"/>
+      <rect width="600" height="280" fill="url(#wa-banks)"/>
+      <g font-family="Georgia,serif" font-size="22" font-style="italic" fill="#f8f5e9" style="text-shadow:0 1px 6px #071f2a">
+        <text x="22" y="58">Fresh water</text><text x="461" y="69">Atlantic</text>
       </g>
-      <g fill="#b9d2c7" font-family="system-ui,sans-serif" font-size="16">
-        <text x="244" y="18">Smolts move seaward</text>
-        <text x="138" y="209">Adults return to spawn</text>
+      <g stroke="#cfefdd" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M226 58Q302 40 386 58m-9-8 10 8-13 3"/>
+        <path d="M350 220Q273 240 174 220m8 9-9-10 13-2"/>
       </g>
+      <g fill="#eef7ec" font-family="system-ui,sans-serif" font-size="16" style="text-shadow:0 1px 6px #071f2a">
+        <text x="219" y="33">Smolts move seaward</text>
+        <text x="163" y="255">Adults return to spawn</text>
+      </g>
+      <text x="580" y="259" text-anchor="end" fill="#c1dce1" font-family="system-ui,sans-serif" font-size="13">Schematic</text>
     </svg>`;
 }
 
 const style = `<style>
-  .wa-atlas, .wa-map-credit{--wa-deep:#071719;--wa-panel:#102829;--wa-text:#e5eee8;--wa-muted:#afc9c0;--wa-mint:#9cdbc8;--wa-rule:#39605b;color:var(--wa-text)}
+  .wa-atlas, .wa-map-credit{--wa-deep:var(--paper);--wa-panel:var(--wash);--wa-text:var(--ink);--wa-muted:var(--muted);--wa-mint:var(--accent);--wa-rule:var(--line);color:var(--wa-text)}
   .wa-atlas{margin:0;width:100%;min-width:0;color-scheme:dark}
   .wa-atlas svg{display:block;width:100%;height:auto}
-  #river-atlas{background:#071719}
+  #river-atlas{background:var(--paper)}
   #coast-map .wa-atlas{height:100%;position:relative;container-type:size;background:var(--wa-deep);--wa-map-footer:50px}
   .wa-map-frame{isolation:isolate;overflow:hidden;margin:auto}
   #coast-map .wa-map-frame{position:absolute;left:50%;top:calc(50% - var(--wa-map-footer)/2);transform:translate(-50%,-50%);width:min(100cqw,calc((100cqh - var(--wa-map-footer))*1.5625));touch-action:pan-y}
+  .wa-map-frame{border:1px solid var(--line)}
   .wa-map-names{text-shadow:0 1px 2px #071719,0 0 8px #071719;letter-spacing:.02em}
   .wa-map-footer{position:absolute;inset:auto 0 0;height:var(--wa-map-footer);padding:4px 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--wa-deep);color:var(--wa-muted)}
   .wa-map-actions,.wa-map-zoom,.wa-map-switch{display:flex;align-items:center;gap:8px}
@@ -315,7 +358,7 @@ const style = `<style>
   .wa-map-frame:focus-visible,.wa-map-slider:focus-visible{outline-offset:-2px}
   .wa-map-reading{margin:0;font:normal clamp(.70rem,1vw,.81rem)/1.35 var(--sans,system-ui,sans-serif);text-align:right;max-width:34ch}
   .wa-atlas .wa-map-pin,.wa-atlas .wa-map-area{position:absolute;min-height:36px;padding:3px 4px;color:var(--wa-text);text-shadow:0 1px 4px #071719,0 0 8px #071719}
-  .wa-atlas .wa-map-pin{transform:translate(12px,-50%);font-weight:650;text-decoration:underline;text-decoration-color:#76ac9e;text-underline-offset:.22em}
+  .wa-atlas .wa-map-pin{transform:translate(12px,-50%);font-weight:650;text-decoration:underline;background:#0b2330e6;padding:.22em .55em;text-decoration-color:#76ac9e;text-underline-offset:.22em}
   .wa-atlas .wa-map-area{top:2.4%;left:2.4%;color:var(--wa-mint);text-decoration:underline;text-underline-offset:.22em}
   .wa-map-credit{font:normal .8rem/1.55 var(--sans,system-ui,sans-serif);color:var(--wa-muted);padding:.4rem 0}
   .wa-map-credit summary{cursor:pointer;width:fit-content;color:var(--wa-mint);text-decoration:underline;text-underline-offset:.2em}

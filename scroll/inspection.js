@@ -10,15 +10,19 @@ export function inspectionPanel(container, {prefix, surface, camera, defaults, o
         <label>Tilt <input data-axis="elevation" type="range" step="5"><output></output></label>
         <label>Zoom <input data-axis="magnification" type="range" step=".01"><output></output></label>
       </div>
+      ${prefix==="hero"?'<label class="phase-tool">Breath phase <input type="range" min="0" max="100" value="0" step="1" aria-label="Illustrative breath phase"><output>0%</output></label>':""}
       <div class="camera-actions">
         <button type="button" data-step="out" aria-label="Zoom model out">−</button>
         <button type="button" data-step="in" aria-label="Zoom model in">+</button>
         <button type="button" data-reset>Reframe</button>
+        <button type="button" data-light aria-pressed="false" title="Use side lighting to reveal surface relief">Grazing light</button>
         <span>Drag to orbit · Pinch or Ctrl/Cmd + wheel to zoom</span>
       </div>
     </div>`;
   const toggle = container.querySelector(".camera-toggle");
   const tools = container.querySelector(".camera-tools");
+  const phase=container.querySelector(".phase-tool input");
+  if(phase)phase.addEventListener("input",()=>set({breathPhase:Number(phase.value)/100}));
   const axes = {rotation:"yaw_deg", elevation:"pitch_deg", magnification:"zoom"};
   const inputs = [...container.querySelectorAll("[data-axis]")];
   const bounded = (n, bounds) => Math.min(bounds[1], Math.max(bounds[0], n));
@@ -27,15 +31,25 @@ export function inspectionPanel(container, {prefix, surface, camera, defaults, o
     for (const [key, axis] of Object.entries(axes)) {
       if (patch[key] !== undefined) patch[key] = bounded(Number(patch[key]), limits[axis]);
     }
+    if(phase && patch.inspect && (!camera.inspect || patch.breathPhase===null) && patch.breathPhase==null)
+      patch.breathPhase=Number(surface.dataset.phase||0)/100;
     Object.assign(camera,patch);
     sync();
     onChange();
   }
   function home() {
     const origin=defaults().home;
-    return {rotation:origin.yaw_deg, elevation:origin.pitch_deg, magnification:origin.zoom};
+    return {rotation:origin.yaw_deg, elevation:origin.pitch_deg, magnification:origin.zoom,raking:false,breathPhase:null};
   }
+  const light=container.querySelector("[data-light]");
+  light.addEventListener("click",()=>set({raking:!camera.raking}));
   function sync() {
+    if(phase){
+      phase.value=Math.round(100*(camera.breathPhase??Number(surface.dataset.phase||0)/100));
+      phase.nextElementSibling.textContent=phase.value+"%";
+      phase.setAttribute("aria-valuetext",phase.value+"% of the illustrative cycle");
+    }
+    light.setAttribute("aria-pressed",String(Boolean(camera.raking)));
     const limits=defaults();
     tools.hidden=!camera.inspect;
     toggle.setAttribute("aria-expanded",String(camera.inspect));

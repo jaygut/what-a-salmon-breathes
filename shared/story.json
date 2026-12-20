@@ -1,7 +1,7 @@
 {
   "version": 1,
   "slug": "what-a-salmon-breathes",
-  "status": "private_animatic_in_review",
+  "status": "published_v2",
   "duration_s": 150,
   "beats": [
     {
@@ -28,7 +28,8 @@
         "A01",
         "A02",
         "A03",
-        "A04"
+        "A04",
+        "A05"
       ]
     },
     {

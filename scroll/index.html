@@ -3,17 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071719">
-  <title>What a Salmon Breathes · An illustrated case study</title>
-  <link rel="stylesheet" href="story.css">
-  <script type="module" src="story.js"></script>
+  <meta name="theme-color" content="#06161f">
+  <link rel="preload" href="lite-hero.webp?v=2-05028d6b" as="image" fetchpriority="high">
+  <title>What a Salmon Breathes</title>
+  <meta name="description" content="Follow water through the gills of an Atlantic salmon. Explore the anatomy in 3D and see what changes with amoebic gill disease.">
+  <link rel="canonical" href="https://jaygut.github.io/what-a-salmon-breathes/scroll/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What a Salmon Breathes">
+  <meta property="og:url" content="https://jaygut.github.io/what-a-salmon-breathes/scroll/">
+  <meta property="og:description" content="Follow water through the gills of an Atlantic salmon. Explore the anatomy in 3D and see what changes with amoebic gill disease.">
+  <meta property="og:image" content="https://jaygut.github.io/what-a-salmon-breathes/scroll/what-a-salmon-breathes.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="An illustrated Atlantic salmon in profile below the title What a Salmon Breathes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What a Salmon Breathes">
+  <meta name="twitter:description" content="Follow water through the gills of an Atlantic salmon. Explore the anatomy in 3D and see what changes with amoebic gill disease.">
+  <meta name="twitter:image" content="https://jaygut.github.io/what-a-salmon-breathes/scroll/what-a-salmon-breathes.jpg">
+  <meta name="twitter:image:alt" content="An illustrated Atlantic salmon in profile below the title What a Salmon Breathes.">
+  <link rel="stylesheet" href="story.css?v=2-05028d6b">
+  <script type="module" src="story.js?v=2-05028d6b"></script>
 </head>
 <body>
   <a class="skip" href="#reading">Skip to the chapters</a>
   <header class="mast wrap">
-    <a class="wordmark" href="#top">Atlantic salmon <em>Salmo salar</em></a>
+    <a class="wordmark" href="#top"><svg class="mark" viewBox="0 0 42 26" aria-hidden="true"><path d="M1 20 Q2 12 6 8 M6 21 Q7 10 12 5 M11 22 Q13 10 18 3 M16 22 Q19 10 24 3 M21 22 Q24 10 30 4 M26 21 Q30 10 36 6 M31 20 Q35 12 40 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>Atlantic salmon <em>Salmo salar</em></a>
     <nav aria-label="Page">
       <a href="#scene-index">Scenes</a>
+      <a href="#ledger">Evidence</a>
       <a href="#references">Sources</a>
 
     </nav>
@@ -23,16 +42,18 @@
       <canvas class="water-light" aria-hidden="true"></canvas>
     <section class="hero wrap" aria-labelledby="title">
       <div class="hero-copy">
-        <h1 id="title">What a salmon <em>breathes</em></h1>
-        <p>Follow water through a salmon’s gills, from the lifting edge of the gill cover to the thin plates where oxygen enters the blood. The journey ends at a sea farm off South Uist, where a 2022 inspection recorded how many fish the farm had lost to gill infections.</p>
-        <div class="hero-actions"><a class="enter" href="#breath">Follow one breath <span aria-hidden="true">↓</span></a><button id="open-film" hidden><span id="film-action">Watch animatic</span> <span>2:30</span></button></div>
+        <div class="hero-kicker">Anatomy &amp; welfare</div>
+        <h1 id="title"><span>What a</span> salmon <em>breathes</em></h1>
+        <p>Where does water end and blood begin? Travel inside a salmon’s gills to see how oxygen crosses that boundary and what changes with amoebic gill disease.</p>
+        <div class="hero-actions"><a class="enter" id="follow-water" href="#breath">Follow the water <span id="tour-length">18 s</span><span aria-hidden="true">→</span></a><a id="open-film" href="../film/outputs/master/what-a-salmon-breathes.mp4?v=2-05028d6b"><span id="film-action">Watch film</span> <span>2:30</span></a></div>
       </div>
       <figure class="hero-plate">
         <div class="hero-field">
-          <noscript><img class="static-fish" src="model-poster.webp" width="1120" height="440" alt="The lateral view of an Atlantic salmon shows the mouth and gill cover near the head, with the tail to the right."></noscript>
-          <div id="hero-specimen" role="group" aria-label="Explore the exterior of an Atlantic salmon"></div>
+          <div id="hero-specimen" role="group" aria-label="Explore the exterior of an Atlantic salmon">
+            <img class="static-fish" id="hero-poster" src="lite-hero.webp?v=2-05028d6b" width="720" height="400" fetchpriority="high" alt="Atlantic salmon in profile, head to the left. The gill cover sits just behind the eye.">
+          </div>
         </div>
-        <figcaption><span><span>Anatomical reconstruction</span> <a id="open-photo" href="https://doi.org/10.5281/zenodo.23914622">View a photographed salmon</a></span>
+        <figcaption><span><span class="hero-credit">Anatomical reconstruction</span> <a id="open-photo" href="https://doi.org/10.5281/zenodo.23914622">Compare with a photograph</a></span>
           <div id="hero-orbit" hidden></div>
           <noscript><span>Skin detail adapted from <a href="https://doi.org/10.5281/zenodo.21373695">Talha Laique’s photographs</a> at NMBU, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The artist cropped, resampled and adjusted the lighting before blending it into the reconstruction.</span></noscript>
         </figcaption>
@@ -52,6 +73,7 @@
           </div>
           <div class="stage">
             <div id="specimen" role="group" aria-label="Interactive anatomical illustration"></div>
+            <span class="arch-tag" role="status">Cutaway · One arch in an illustrative position</span>
             <div id="compare-layer" aria-hidden="true" inert hidden></div>
             <div id="split-ui" hidden>
               <span class="split-name left">Healthy reference</span><span class="split-name right">AGD-associated</span>
@@ -61,10 +83,23 @@
             <div id="coast-map" hidden></div>
             <noscript><p>The chapters below include the anatomical descriptions and links to the underlying studies.</p></noscript>
           </div>
+          <div id="tour" hidden role="group" aria-label="Follow the water">
+            <div class="tour-current"><span id="tour-readout" aria-live="polite" aria-atomic="true"></span>
+              <button id="tour-close" aria-label="Leave guided sequence">Exit</button>
+            </div>
+            <div class="tour-controls">
+              <button id="tour-back" aria-label="Previous viewpoint">←</button>
+              <button id="tour-toggle">Pause</button>
+              <button id="tour-next" aria-label="Next viewpoint">→</button>
+              <input type="range" min="0" max="18" step=".1" value="0" id="tour-scrub" aria-label="Follow the water, seconds">
+              <output id="tour-time" for="tour-scrub">0:00 / 0:18</output>
+              <button id="tour-repeat" aria-label="Repeat guided sequence">↺</button>
+            </div>
+          </div>
           <div id="scale-route" role="group" aria-label="Explore the breathing route" hidden>
-            <button type="button" data-seek="22">Gill cover</button><i aria-hidden="true">›</i>
-            <button type="button" data-seek="34">Arch &amp; filaments</button><i aria-hidden="true">›</i>
-            <button type="button" data-seek="42">Lamellae</button><i aria-hidden="true">›</i>
+            <button type="button" data-seek="25.2">Gill cover</button><i aria-hidden="true">›</i>
+            <button type="button" data-seek="31">Arch &amp; filaments</button><i aria-hidden="true">›</i>
+            <button type="button" data-seek="43">Lamellae</button><i aria-hidden="true">›</i>
             <button type="button" data-seek="49">Exchange</button>
           </div>
           <figcaption id="figure-caption">The salmon’s gill cover lies just behind the eye.</figcaption>
@@ -77,6 +112,10 @@
             </div>
             <div class="inspection">
               <div id="rotate-control" hidden></div>
+              <button id="peek" type="button" hidden aria-pressed="false">Cutaway</button>
+              <button id="tour-cut" type="button" hidden>Cut both models ↗</button>
+              <button id="flow-toggle" type="button" hidden aria-pressed="true">Flow arrows</button>
+              <button id="tour-start" type="button" hidden>Follow the water ↗</button>
               <label id="compare-control" hidden>Gill tissue <select id="compare"><option value="split">Split comparison</option><option value="reference">Healthy reference</option><option value="affected">AGD-associated</option></select></label>
             </div>
           </div>
@@ -100,20 +139,22 @@
           <p>Watch the edge of the gill cover as it lifts. Water that entered through the mouth has passed over rows of filaments before it leaves through this opening.</p>
           <p class="secondary">Each gill arch supports two rows of filaments. Turn one filament to see its secondary lamellae. Water flows between these thin plates while blood circulates inside them, separated by a thin layer of tissue that oxygen can cross.</p>
           <noscript><a class="static-source" href="https://bpb-us-e1.wpmucdn.com/you.stonybrook.edu/dist/c/1963/files/2017/02/Allam-Pales-Espinosa_Mucosal-immunity-Book-2015-2ko1zba.pdf#page=112">Read the review of fish gill structure</a></noscript>
-          <p class="bridge">Keep the same filament in view. In the next chapter only the tissue changes.</p>
+          <p class="bridge">Look for the narrow gaps between the plates. What happens when the lining grows across a gap?</p>
         </section>
         <section id="lesion" class="chapter" data-mode="comparison">
           <p class="overline">Pathology</p>
           <h2>When the exchange surface changes</h2>
           <p>In the healthy reference, spaces separate neighbouring lamellae. In Atlantic salmon affected by amoebic gill disease (AGD), the lining can thicken until parts of adjacent plates fuse.</p>
-          <p class="secondary">The published tissue sections below show what those changes looked like in individual fish.</p>
-          <details class="histology"><summary>Read the original tissue sections</summary>
-            <p>In Figure 2, Chalmers and colleagues show distinct lamellae in panel C and areas of fusion in panel D. The samples came from different fish. The scale bar represents 100 micrometres in panel C and 50 micrometres in panel D.</p>
+          <p class="secondary">Slide the divider across a single gap. Then compare the reconstruction with the published sections from two different fish.</p>
+          <button type="button" id="inspect-sections" hidden>Cut through both models ↗</button>
+          <details class="histology"><summary>Inspect the original tissue sections</summary>
+            <p>In Figure 2, Chalmers and colleagues show distinct lamellae in C and areas of fusion in D. These are different fish at different magnifications. Read each panel with its own scale bar.</p>
             <figure class="tissue-reference">
-              <div class="histology-window"><img loading="lazy" width="800" height="902" src="../research/assets/d02-fig2.jpg" alt="Panel C shows separate lamellae with a 100 micrometre scale bar. Panel D shows focal thickening and fused lamellae with a 50 micrometre scale bar."></div>
+              <div class="histology-labels"><span>C · 100 µm bar</span><span>D · 50 µm bar</span></div>
+              <div class="histology-window"><img loading="lazy" width="800" height="902" src="../research/assets/d02-fig2.jpg?v=2-05028d6b" alt="Panel C shows separate lamellae with a 100 micrometre scale bar. Panel D shows focal thickening and fused lamellae with a 50 micrometre scale bar."></div>
               <figcaption>Chalmers et al. (2017), Fig. 2C–D, cropped. <a href="https://doi.org/10.1017/S0031182017000622" target="_blank" rel="noreferrer">Publication</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></figcaption>
             </figure>
-            <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC5647666.1/S0031182017000622_fig2.jpg" target="_blank" rel="noreferrer">Open the published Figure 2 ↗</a>
+            <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC5647666.1/S0031182017000622_fig2.jpg?v=2-05028d6b" target="_blank" rel="noreferrer">Open the published Figure 2 ↗</a>
           </details>
           <noscript><a class="static-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5647666/">Read the published tissue study</a></noscript>
           <p class="bridge">A tissue section reveals the shape of the gill. To find out how oxygen use changes as disease signs increase, researchers can measure oxygen consumption in resting fish.</p>
@@ -215,17 +256,43 @@
         <ul><li><a href="https://www.fisheries.noaa.gov/species/atlantic-salmon">NOAA Fisheries · Atlantic salmon life history</a></li>
         <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5647666/">Histology of AGD-associated gill lesions</a></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/34952237/">Physiology study in Atlantic salmon smolts</a></li>
-        <li><a href="../research/sources.json">Complete case evidence register</a></li></ul>
+        <li><a href="../research/sources.json?v=2-05028d6b">Complete case evidence register</a></li></ul>
       </noscript></div>
     </section>
   </main>
   <footer class="wrap"><span>What a salmon breathes</span><a href="#top">Back to top ↑</a></footer>
+  <dialog id="tissue-study" aria-labelledby="tissue-title">
+    <div class="drawer-head"><h2 id="tissue-title">Where the gap closes</h2><button class="close" type="button" aria-label="Close the tissue comparison">×</button></div>
+    <p>Follow the same gap through both reconstructions. The two photographs below show different fish at different magnifications.</p>
+    <div class="cutaway" hidden>
+      <div class="cut-header"><label for="cut-depth">Move the section</label><output id="cut-value" for="cut-depth"></output><button type="button" id="cut-home">Centre</button></div>
+      <div class="cut-control"><span>Near</span><input type="range" id="cut-depth" min="0" max="40" step="1" value="20" aria-describedby="cut-note"><span>Far</span></div>
+      <div class="cut-pair"></div>
+      <p id="cut-note">The dotted line marks one position in both models. Blue shows space for water. Coral shows tissue. Depth is relative to the illustration.</p>
+    </div>
+    <p class="study-subtitle">Surface views &amp; published sections</p>
+    <div class="study-pair">
+      <figure>
+        <h3>Open spaces</h3>
+        <img class="study-render" width="720" height="400" data-src="lite-healthy-comparison.webp?v=2-05028d6b" alt="Reconstruction of separate lamellae.">
+        <div class="study-panel"><img data-src="../research/assets/d02-fig2.jpg?v=2-05028d6b" width="800" height="902" alt="Published panel C with spaces between lamellae and a 100 micrometre scale bar."></div>
+        <figcaption><b>C · 100 µm bar</b> Follow one lamella from its base towards the tip.</figcaption>
+      </figure>
+      <figure>
+        <h3>Focal fusion</h3>
+        <img class="study-render" width="720" height="400" data-src="lite-affected.webp?v=2-05028d6b" alt="Reconstruction of a bridge between neighbouring lamellae.">
+        <div class="study-panel"><img data-src="../research/assets/d02-fig2.jpg?v=2-05028d6b" width="800" height="902" alt="Published panel D with thickened tissue and a 50 micrometre scale bar."></div>
+        <figcaption><b>D · 50 µm bar</b> Look for the lining extending into the gap.</figcaption>
+      </figure>
+    </div>
+    <p class="photo-credit">Tissue sections from Chalmers et al. (2017), <a href="https://doi.org/10.1017/S0031182017000622" target="_blank" rel="noreferrer">Figure 2C–D</a>, cropped. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. The models illustrate the features independently of the photographs.</p>
+  </dialog>
   <dialog id="photo-reference" aria-labelledby="photo-title">
     <div class="drawer-head"><h2 id="photo-title">A salmon in side view</h2><button class="close" type="button" aria-label="Close the photographic reference">×</button></div>
     <p>Follow the edge of the gill cover behind the eye, then look along the back from the large dorsal fin to the smaller adipose fin near the tail.</p>
     <div class="photo-pair">
-      <figure><img id="documentary-photo" data-src="../research/assets/salmon-reference/fjorden-IMG_4506-lateral.webp" width="2800" height="910" alt="A farmed Atlantic salmon photographed above water has a dark, spotted back, silvery flanks, a small adipose fin and a broad tail."><figcaption>Farmed Atlantic salmon, photographed above water for the ScaleLossDataSet.</figcaption></figure>
-      <figure><img id="reference-model" data-src="model-poster.webp" width="1120" height="440" alt="The illustrated salmon faces left, with its gill cover behind the eye and two fins visible along its back."><figcaption>The reconstruction shows the same landmarks at an independently chosen scale.</figcaption></figure>
+      <figure><img id="documentary-photo" data-src="../research/assets/salmon-reference/fjorden-IMG_4506-lateral.webp?v=2-05028d6b" width="2800" height="910" alt="A farmed Atlantic salmon photographed above water has a dark, spotted back, silvery flanks, a small adipose fin and a broad tail."><figcaption>Farmed Atlantic salmon, photographed above water for the ScaleLossDataSet.</figcaption></figure>
+      <figure><img id="reference-model" data-src="model-poster.webp?v=2-05028d6b" width="1120" height="440" alt="The illustrated salmon faces left, with its gill cover behind the eye and two fins visible along its back."><figcaption>The reconstruction shows the same landmarks at an independently chosen scale.</figcaption></figure>
     </div>
     <p class="photo-credit">Fjorden et al., ScaleLossDataSet, © 2024–2026 SINTEF and contributors. The photograph is cropped. The dataset documents a different group of fish from the Stulaigh case.</p>
     <p class="photo-links"><a href="https://doi.org/10.5281/zenodo.23914622" rel="noreferrer" target="_blank">Dataset</a> <a href="https://doi.org/10.1117/12.3055209" rel="noreferrer" target="_blank">Related publication</a> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a></p>
@@ -236,11 +303,11 @@
     <div class="drawer-head"><p class="overline">Evidence note</p><button class="close" type="button" aria-label="Close evidence note">×</button></div>
     <h2 id="evidence-title"></h2><p id="evidence-copy"></p><ul id="evidence-sources" class="citations"></ul>
   </dialog>
-  <dialog id="film" aria-labelledby="film-title"><div class="drawer-head"><h2 id="film-title">Review animatic</h2><button class="close" type="button" aria-label="Close film player">×</button></div><video id="movie" controls playsinline preload="none"><track id="film-captions" kind="captions" srclang="en" label="English"></video>
+  <dialog id="film" aria-labelledby="film-title"><div class="drawer-head"><h2 id="film-title">What a Salmon Breathes</h2><button class="close" type="button" aria-label="Close film player">×</button></div><video id="movie" controls playsinline preload="none"><track id="film-captions" kind="captions" srclang="en" label="English"></video>
     <div id="mobile-player" hidden>
       <p id="readable-caption" aria-label="Current English caption"></p>
       <div class="screen-actions"><button type="button" id="film-fullscreen">Full screen</button><a id="film-direct" target="_blank" rel="noreferrer">Open full-size video ↗</a></div>
-    </div><p class="transcript-link"><a id="film-transcript" href="../film/outputs/animatic-transcript.md" target="_blank" rel="noreferrer">Read the transcript ↗</a> · <a href="../film/outputs/proof.mp4" target="_blank" rel="noreferrer">Watch the 18-second proof ↗</a><span id="animatic-link" hidden> · <a href="../film/outputs/animatic.mp4" target="_blank" rel="noreferrer">Watch the review animatic ↗</a></span></p></dialog>
+    </div><p class="transcript-link"><a id="film-transcript" href="../film/outputs/master/transcript.html" target="_blank" rel="noreferrer">Read the transcript ↗</a> · <a href="../film/outputs/proof.mp4?v=2-05028d6b" target="_blank" rel="noreferrer">Watch the 18-second cut ↗</a></p></dialog>
   <div id="startup" class="wrap" role="status"></div>
 </body>
 </html>

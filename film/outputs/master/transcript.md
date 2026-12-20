@@ -1,6 +1,8 @@
 # What a Salmon Breathes
 
-English narration
+Film transcript · English · 2:30
+
+The camera, original 3D anatomy, motion, schematic flow and tissue bridge are illustrations. The two published histology panels are observations from different fish. The laboratory findings and the inspection concern different populations. The anatomical reconstruction and welfare interpretation await specialist review.
 
 ## 00:00 · Life history
 
@@ -31,6 +33,8 @@ Beneath the operculum, each curved arch carries rows of slender filaments. Follo
 Thin plates called secondary lamellae line each filament. As water flows between the plates, dissolved oxygen crosses a thin layer of tissue into the blood.
 
 [A01](https://bpb-us-e1.wpmucdn.com/you.stonybrook.edu/dist/c/1963/files/2017/02/Allam-Pales-Espinosa_Mucosal-immunity-Book-2015-2ko1zba.pdf#page=112)
+
+The exchange drawing uses [A03 · salmon red blood cells](https://pmc.ncbi.nlm.nih.gov/articles/PMC4234517/#F4) and [A05 · countercurrent exchange](https://doi.org/10.1152/physrev.00050.2003) as references for shape and direction. Particle speeds are illustrative.
 
 ## 00:52 · Reference illustration
 
@@ -98,7 +102,9 @@ The histology image shows Figure 2, panels C and D, from L. Chalmers, J. F. Tayl
 
 The salmon skin incorporates a crop from Talha Laique’s Atlantic salmon photographs at NMBU. The texture was resampled, adjusted for lighting and blended with original surface detail. [Original photographs](https://doi.org/10.5281/zenodo.21373695) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+Coastlines from [Natural Earth](https://www.naturalearthdata.com/). The sea tones and lighting are illustrative.
+
 Contains information from Scottish Government (Marine Scotland) licensed under the Open Government Licence v3.0. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
-Guide narration uses Bryce Beattie's public-domain LJSpeech medium model with Piper 1.3.0. Its training recordings were read by Linda Johnson and aligned by Keith Ito. The narration was synthesized on the local CPU. Pronunciations of Stulaigh and South Uist await local review. [Voice and license](https://brycebeattie.com/files/tts/) · [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/)
+The English narration uses Bryce Beattie's public-domain LJSpeech medium model with Piper 1.3.0. Its training recordings were read by Linda Johnson and aligned by Keith Ito. Pronunciations of Stulaigh and South Uist await local review. [Voice and license](https://brycebeattie.com/files/tts/) · [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/)
 

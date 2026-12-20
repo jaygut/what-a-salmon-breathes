@@ -1,5 +1,5 @@
-import {BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshBasicMaterial, Raycaster, Euler, Matrix4, OrthographicCamera, Quaternion, QuaternionKeyframeTrack, Vector3} from "./vendor/three-0.185.1/three.core.min.js";
-import {plateFor, plateAnchors, exchangeSection} from "./plates.js";
+import {BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, MeshBasicMaterial, Raycaster, Euler, Matrix4, OrthographicCamera, Quaternion, QuaternionKeyframeTrack, Vector3} from "./vendor/three-0.185.1/three.core.min.js?v=2-05028d6b";
+import {plateFor, plateAnchors, exchangeSection} from "./plates.js?v=2-05028d6b";
 
 const radians = degrees => degrees * Math.PI / 180;
 const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
@@ -137,7 +137,7 @@ function readGLB(buffer) {
   }
   for(const node of doc.scenes[doc.scene||0].nodes) visit(node,identity,null);
   for(const [name,g] of Object.entries(groups)) {
-    if(!g.batches.length) throw Error("Missing model group "+name);
+    if(!g.batches.length) continue;
     g.center=g.min.map((v,i)=>(v+g.max[i])/2);g.extent=g.min.map((v,i)=>(g.max[i]-v)/2);
   }
   groups.fish.channels=channels;
@@ -182,19 +182,19 @@ const vertexSource=`
   attribute vec2 uv;
   uniform mat4 cameraView,projection,joint,lightMatrix;
   uniform vec2 weights;
-  varying vec3 eyeNormal,eyePoint,shadowCoord;
+  varying vec3 eyeNormal,eyePoint,shadowCoord,localPoint;
   varying vec4 pigment;
   varying vec2 texCoord;
   void main(){
     vec3 p=position+morphA*weights.x+morphB*weights.y;
     vec3 n=normal+bendNA*weights.x+bendNB*weights.y;
     vec4 view=cameraView*joint*vec4(p,1.);
-    gl_Position=projection*view;eyePoint=view.xyz;eyeNormal=mat3(cameraView)*mat3(joint)*n;
+    localPoint=position;gl_Position=projection*view;eyePoint=view.xyz;eyeNormal=mat3(cameraView)*mat3(joint)*n;
     shadowCoord=(lightMatrix*joint*vec4(p,1.)).xyz*.5+.5;texCoord=uv;pigment=color;
   }`;
 const fragmentSource=`
   precision highp float;
-  varying vec3 eyeNormal,eyePoint,shadowCoord;
+  varying vec3 eyeNormal,eyePoint,shadowCoord,localPoint;
   varying vec4 pigment;
   varying vec2 texCoord;
   uniform vec4 factor;
@@ -204,6 +204,21 @@ const fragmentSource=`
   uniform vec3 emission;
   uniform sampler2D baseMap,metalRoughMap,normalMap,aoMap,shadowMap;
   uniform vec3 keyDirection;
+  uniform vec4 water;
+  uniform float layerKind;
+  uniform float follow,exposeArch;
+  uniform vec3 archCenter;
+  float hash2(vec2 p) {
+    vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+    q+=dot(q,q.yzx+33.33);
+    return fract((q.x+q.y)*q.z);
+  }
+  float valueNoise(vec2 p) {
+    vec2 cell=floor(p),uv=fract(p);
+    uv=uv*uv*(3.-2.*uv);
+    return mix(mix(hash2(cell),hash2(cell+vec2(1,0)),uv.x),
+      mix(hash2(cell+vec2(0,1)),hash2(cell+vec2(1)),uv.x),uv.y);
+  }
   uniform float shadowStep;
   float keyVisibility(vec3 n) {
     if(shadowStep<=0. || any(lessThan(shadowCoord,vec3(0.))) || any(greaterThan(shadowCoord,vec3(1.)))) return 1.;
@@ -229,6 +244,20 @@ const fragmentSource=`
     return radiance*nl*((1.-f)*(1.-metal)*base/PI+distribution*visibility*f);
   }
   void main(){
+    // A local opening in the facing cheek, parallel to the photographed
+    // side. Keep the far surface for a recessed cavity behind the arch.
+    float opening=0.;
+    if(exposeArch>0.){
+      vec2 q=eyePoint.xy-archCenter.xy;
+      q.x+=q.y*q.y*.37;
+      opening=length(q/vec2(.204,.254));
+      if(opening<.982 && q.x>.209-.418*exposeArch){
+        if(eyePoint.z>archCenter.z-.14)discard;
+        float soft=1.-smoothstep(.26,1.,opening);
+        gl_FragColor=vec4(mix(vec3(.053,.031,.041),vec3(.243,.076,.088),soft),1.);
+        return;
+      }
+    }
     vec4 albedo=factor*pigment;
     if(maps.x>.5){vec4 texel=texture2D(baseMap,texCoord);albedo*=vec4(linearFromSRGB(texel.rgb),texel.a);}
     if(options.w>=0. && albedo.a<options.w) discard;
@@ -251,14 +280,46 @@ const fragmentSource=`
     #endif
     float ao=maps.w>.5?mix(1.,texture2D(aoMap,texCoord).r,options.y):1.;
     vec3 base=max(albedo.rgb,vec3(0.));
+    vec3 p=localPoint-vec3(water.z,0.,0.);
+    vec2 plane=p.xy+vec2(.62,-.34)*p.z;
+    float clock=water.x;
+    float tissue=options.z;
+    float shine=clamp(1.-abs(n.y-.39),0.,1.);
+    float swell=sin(3.65*p.x-2.3*p.y+clock*.82)+.65*cos(6.15*p.x+p.y*5.4+.53*clock);
+    float glint=pow(.5+.5*cos(4.5*swell+p.x*1.9+clock*.6),6.);
+    float wet=(1.-water.y)*(.64+.27*swell+.27*glint);
+    float gr=valueNoise(plane*99.);
+    float fringe=pow(max(0.,1.-abs(n.z)),2.);
+    if(tissue>.5){
+      // Stable coordinates in both preparations. Moist epithelial sheen, capillary-scale mottling.
+      float grain=valueNoise(plane*56.);
+      float wash=valueNoise(vec2(19.,8.)*plane+grain*.24);
+      float bed=.39*gr+.61*wash;
+      float vascular=smoothstep(.89,.99,.5+.5*sin(p.x*91.+4.9*wash+sin(p.y*20.)));
+      base*=mix(vec3(.62,.36,.38),vec3(1.39,1.23,1.14),bed);
+      base*=1.-vec3(.04,.24,.13)*vascular;
+      rough=.3+.21*bed;
+      n=normalize(n+vec3(gr-.5,grain-.5,wash-.5)*.095);
+    }else if(maps.x>.5){
+      float shift=clamp(.4+.33*sin(5.*p.x+8.*p.y+1.8*n.x)+.21*swell,0.,1.);
+      vec3 interference=mix(vec3(.56,1.02,1.16),vec3(1.12,.99,.91),shift);
+      base*=mix(vec3(1.),interference,.28+shine*.46);
+      if(layerKind==1.){
+        float occl=exp(-pow(abs((p.x+1.54+.14*pow(abs((p.y-.018)/.347),2.))/.09),2.));
+        ao*=1.-.68*occl*(1.-smoothstep(.17,.34,abs(p.y)))*(.84+.16*water.w);
+      }
+    }else if(layerKind==3. || layerKind==4.){
+      base*=vec3(.64,.88,.93)*(.81+.45*gr);
+    }
     vec3 key=keyDirection,rim=normalize(vec3(.43,.37,-.72));
     vec3 reflected=reflect(vec3(0.,0.,-1.),n);
     float sky=clamp(.5+.5*n.y,0.,1.);
-    vec3 ambient=mix(vec3(.115,.145,.155),vec3(.40,.47,.50),sky);
+    vec3 ambient=mix(vec3(.094,.122,.154),vec3(.235,.327,.39),sky);
     vec3 light=ambient*base*(1.-metal)*ao;
-    light+=keyVisibility(n)*studioLight(n,key,vec3(3.95,3.64,3.22),base,metal,rough,options.z>.5?.18:.35);
-    light+=studioLight(n,normalize(vec3(.45,-.42,.83)),vec3(.72,.96,1.08),base,metal,rough,.42);
-    light+=studioLight(n,rim,vec3(1.12,1.78,1.84),base,metal,rough,.23);
+    float direct=keyVisibility(n);
+    light+=direct*ao*studioLight(n,key,tissue>.5?vec3(4.6,3.8,3.55):vec3(3.4,3.99,4.13),base,metal,rough,tissue>.5?.23:.28);
+    light+=studioLight(n,normalize(vec3(.45,-.42,.83)),vec3(.60,.65,.66),base,metal,rough,.42);
+    light+=studioLight(n,rim,vec3(.78,1.38,1.54),base,metal,rough,.23);
     // An analytic softbox reflection gives silver flank, dark eyes and wet tissue distinct surface responses.
     float strip=smoothstep(-.12,.86,reflected.y)*(.48+.52*smoothstep(-.92,.3,-reflected.x));
     float edge=pow(1.-clamp(n.z,0.,1.),3.);
@@ -269,6 +330,45 @@ const fragmentSource=`
       // Warm wrap on a thin, moist surface; this is an illustrative material, not a histology stain.
       float wrap=.12*edge+.08*max(dot(-n,key),0.);
       light+=base*vec3(1.30,.60,.44)*wrap;
+    }
+    if(tissue>.5){
+      // Diffuse transmission approximation: free edges pass more light than the stem.
+      float extent=smoothstep(.1,.55,abs(p.y+.22-.034*sin(1.52*p.x)));
+      float thin=mix(.22,1.,extent)*(.18+.82*abs(n.x));
+      float focused=exp(-pow(abs((reflected.y-.61)/.135),2.));
+      light*=vec3(1.05,.765,.765);
+      light+=vec3(.247,.041,.021)*thin*(.16+fringe+.21*direct);
+      light+=vec3(.035,.026,.022)*focused*direct;
+    }else{
+      float band=exp(-pow(abs((reflected.y-.74+.07*swell)/.14),2.));
+      float ripple=exp(-pow(abs((reflected.y-.29+.12*swell)/.038),2.));
+      light*=vec3(.87,.96,1.02)*(.93+.19*wet+.054*gr);
+      if(maps.x>.5){
+        light+=(band+.28*ripple)*vec3(.37,.51,.53)*(.33+wet*.52)*(.25+ao*.75);
+        light+=base*(.15+.16*shine)*vec3(.92,1.,1.07)*ao;
+        light+=vec3(.43,.61,.67)*(.11+.32*glint)*pow(shine,16.)*smoothstep(.6,.96,gr)*ao;
+      }
+      if(layerKind==3. || layerKind==4.){
+        light+=vec3(.028,.059,.068)*fringe+base*.32*max(0.,-dot(key,n));
+      }
+      if(layerKind==2.){
+        float catchlight=exp(-120.*dot(reflected.xy-vec2(-.44,.31),reflected.xy-vec2(-.44,.31)));
+        light=vec3(.018,.072,.099)+vec3(.79,1.,1.25)*(.54*band+1.9*catchlight+fringe*.22);
+        albedo.a=clamp(.10+.54*fringe+.48*band+catchlight,.05,.94);
+      }
+    }
+    if(follow>0.) {
+      // The UV mask belongs to a single complete filament, including both
+      // sets of folds. Attenuate its neighbours without changing their shape.
+      float isolate=texCoord.y;
+      float window=1.-smoothstep(.13,.36,abs(texCoord.x-.56));
+      light*=mix(1.,mix(.235,1.17,isolate),follow);
+      light+=isolate*follow*(.3+.7*window)*vec3(.36,.15,.075);
+    }
+    if(exposeArch>0. && localPoint.z>0.){
+      float lip=1.-smoothstep(.004,.028,abs(opening-1.));
+      float cursor=(1.-smoothstep(.0004,.004,abs(eyePoint.x-archCenter.x+.37*pow(abs(eyePoint.y-archCenter.y),2.)-.209+.418*exposeArch)))*step(opening,1.);
+      light=mix(light,vec3(.39,1.2,.98),max(.87*lip,cursor));
     }
     light+=emission;
     // Compress highlights smoothly while keeping dark pigmentation and true base-colour contrast.
@@ -311,13 +411,13 @@ function dissolve(a,b,blend) {
 function primary(plan) {return plan.b && plan.blend>=.5 ? plan.b : plan.a;}
 function planFor(state) {
   const {beatId,hotspotId,reducedMotion,comparison,time}=state;
-  const whole=pose("fish",beatId==="hero"?.965:.88,beatId==="hero"?-13:-7,beatId==="hero"?6:3);
-  const head=pose("fish",2.30,-4,5,"operculum",.96);
-  const arch=pose("arches",.82,23,9);
-  const filament=pose("arches",1.77,13,9,"filament",.92);
-  const lamella=pose("healthy",.94,25,8);
-  const exchange=pose("exchange",1.06,14,8,"oxygen",.41);
-  const compare=pose(comparison==="affected"?"affected":"healthy",.84,6,3);
+  const whole=pose("fish",beatId==="hero"?.965:.88,beatId==="hero"?-12:-7,beatId==="hero"?5:3);
+  const head=pose("fish",2.09,14,4,"operculum",.94);
+  const arch=pose("arches",.78,28,11);
+  const filament=pose("arches",1.55,14,9,"filament",.92);
+  const lamella=pose("healthy",.86,12,6);
+  const exchange=pose("exchange",.86,10,6,"oxygen",.13);
+  const compare=pose(comparison==="affected"?"affected":"healthy",.80,5,3);
   if(beatId==="hero" || beatId==="decision" || beatId==="coast") return single(whole);
   if(beatId==="river") {
     const e=reducedMotion?0:ease(time,6,20);
@@ -328,21 +428,24 @@ function planFor(state) {
   const chosen={operculum:head,arch,filament,lamella};
   if(chosen[hotspotId]) return single(chosen[hotspotId]);
   if(reducedMotion) {
-    return single(time<28?head:time<35?arch:time<39?filament:time<46?lamella:exchange);
+    return single(time<23?whole:time<28?head:time<35?arch:time<39?filament:time<46?lamella:exchange);
   }
-  const approach=ease(time,20,27.8);
-  const fish=pose("fish",mix(1.03,2.30,approach),mix(-3,-4,approach),mix(3,5,approach),"operculum",mix(.15,.96,approach));
-  const pull=ease(time,31.5,39.4);
-  const branch=pose("arches",mix(.82,1.77,pull),mix(23,13,pull),mix(7,9,pull),"filament",.92*pull);
-  const enter=ease(time,38,42.5);
-  const tissuePose=pose("healthy",mix(.68,.94,enter),mix(31,25,enter),mix(12,7,enter));
-  if(time<27) return single(fish);
-  if(time<29.2) return dissolve(fish,branch,ease(time,27,29.2));
-  if(time<38.1) return single(branch);
-  if(time<40.3) return dissolve(branch,tissuePose,ease(time,38.1,40.3));
-  if(time<45.4) return single(tissuePose);
-  const detail=ease(time,45.4,48.2);
-  return single(pose(detail>.2?"exchange":"healthy",mix(.94,1.06,detail),mix(25,14,detail),mix(7,8,detail),"oxygen",.41*detail));
+  // Keep a single silhouette. The operator can park on any instant of a scale change.
+  if(time<28){
+    const travel=ease(time,20,25.2);
+    return single(pose("fish",mix(.875,2.09,travel),mix(-7,14,travel)+6*ease(time,25.2,28),
+      mix(3,4,travel),"operculum",.94*travel));
+  }
+  if(time<39){
+    const push=ease(time,31,38.85);
+    return single(pose("arches",mix(.78,1.86,push),mix(28,9,push),mix(11,7,push),"filament",.92*push));
+  }
+  if(time<46){
+    const push=ease(time,39,43);
+    return single(pose("healthy",mix(.721,.86,push),mix(19,12,push),mix(5,6,push)));
+  }
+  const detail=ease(time,46,48.2);
+  return single(pose("exchange",mix(.86,.86,detail),mix(12,10,detail),mix(6,6,detail),"oxygen",.13*detail));
 }
 
 function div(className) {
@@ -393,13 +496,14 @@ function inspectionCoordinates(state,limits) {
 }
 const pickingMaterial=new MeshBasicMaterial({side:DoubleSide});
 let viewerId=0;
-const liteIndexURL=new URL("./lite-plates.json",import.meta.url);
+const liteIndexURL=new URL("./lite-plates.json?v=2-05028d6b",import.meta.url);
 let liteIndex;
 const liteAssets=new Map();
 function liteIDFor(state,view) {
   if(view==="exchange" || state.beatId==="river" || state.beatId==="coast") return null;
   if(state.beatId==="hero") return "hero";
-  if(view==="fish") return state.beatId==="breath"?"operculum":"fish";
+  if(view==="fish" && state.beatId==="breath" && (state.cutaway??(!state.reducedMotion&&!state.hotspotId&&state.time>=26.2)))return "cutaway";
+  if(view==="fish") return state.beatId==="breath"&&(state.hotspotId||state.time>=23)?"operculum":"fish";
   if(view==="arches") return state.hotspotId==="filament" || (!state.hotspotId && state.time>=35)?"filament":"arches";
   if(view==="healthy" && state.beatId==="lesion") return "healthy-comparison";
   return view;
@@ -412,13 +516,15 @@ function loadLitePlate(id) {
     const entry=index?.plates?.[id],width=index?.width,height=index?.height;
     if(!entry || typeof entry.file!=="string" || !(width>0 && height>0) || !entry.anchors) return null;
     const url=new URL(entry.file,liteIndexURL);
+    url.search=liteIndexURL.search;
     if(url.origin!==liteIndexURL.origin) return null;
     const img=new Image();
     await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url.href;});
     if(!img.naturalWidth || !img.naturalHeight) return null;
+    if(img.decode)await img.decode();
     const anchors=Object.fromEntries(Object.entries(entry.anchors).filter(([key,p])=>
       Object.hasOwn(labels,key) && Array.isArray(p) && p.length>=2 && Number.isFinite(p[0]) && Number.isFinite(p[1])));
-    return {href:url.href,width,height,anchors};
+    return {href:url.href,width,height,anchors,image:img};
   }).catch(()=>null);
   liteAssets.set(id,pending);return pending;
 }
@@ -452,7 +558,16 @@ function uploadedTexture(gl,image,sampler={}) {
 }
 export class Viewer {
   constructor(container,{onSelect,onRotate,onInspect,modelURL}={}) {
-    this.modelURL=modelURL; this.inspection=sceneInspection();
+    this.modelURL=modelURL;
+    this.poster=container.querySelector("#hero-poster");
+    if(this.poster){
+      const failed=()=>{container.dataset.posterError="true";this.draw();};
+      this.poster.addEventListener("error",failed);
+      if(this.poster.complete&&!this.poster.naturalWidth) container.dataset.posterError="true";
+    }
+    this.leader=div("pin-leader");
+    this.leader.style.cssText="position:absolute;height:1px;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,rgba(249,240,216,.9),rgba(182,219,215,.3));box-shadow:0 0 3px rgba(0,0,0,.5)";
+    this.leader.hidden=true; this.inspection=sceneInspection();
     this.id=++viewerId; this.camera=new OrthographicCamera(-1,1,1,-1,.01,100);
     this.container=container; this.onSelect=onSelect; this.onRotate=onRotate; this.onInspect=onInspect; this.raycaster=new Raycaster();
     this.state={beatId:"river",time:0,hotspotId:null,comparison:"reference",...this.inspection.home,inspect:false,reducedMotion:false,playing:false};
@@ -476,7 +591,7 @@ export class Viewer {
     this.tip.style.cssText="position:absolute;z-index:2;max-width:80%;padding:5px 9px;font:600 12px/1.3 system-ui,sans-serif;color:#fff1d2;background:rgba(7,23,25,.92);border:1px solid rgba(177,206,192,.62);border-radius:3px;pointer-events:none;white-space:normal";
     this.tip.id="anchor-caption-"+this.id;
     this.tip.setAttribute("role","tooltip"); this.tip.hidden=true;
-    container.append(this.canvas,this.diagram,this.exchangeKey,this.pins,this.tip,this.status);
+    container.append(this.canvas,this.diagram,this.exchangeKey,this.leader,this.pins,this.tip,this.status);
     this.buttons={};
     for(const [id,description] of Object.entries(labels)) {
       const b=document.createElement("button"); b.type="button"; b.className="anatomy-pin"; b.dataset.hotspot=id;
@@ -491,18 +606,22 @@ export class Viewer {
       this.pins.append(b); this.buttons[id]=b;
     }
     const forceDiagram=new URLSearchParams(location.search).get("diagram")==="1";
-    this.setMode("diagram","Illustrated view",forceDiagram);
+    this.forceDiagram=forceDiagram;
+    this.assets={};this.failed={};
+    this.setMode("diagram",forceDiagram?"Illustrated view":"",true);
     this.installDrag();
     this.resize=new ResizeObserver(()=>this.draw()); this.resize.observe(container);
     this.canvas.addEventListener("webglcontextlost",e=>{
-      e.preventDefault(); this.setMode("diagram","3D unavailable · illustrated view",true); this.draw();
+      e.preventDefault();
+      this.lost=true;this.loading=null;delete this.container.dataset.archReady;
+      this.setMode("diagram","3D unavailable · illustrated view",true); this.draw();
     });
     this.canvas.addEventListener("webglcontextrestored",()=>{
-      try { this.upload(); this.setMode("webgl",""); } catch { this.setMode("diagram","3D unavailable · illustrated view"); }
+      this.lost=false;this.program=null;this.assets={};this.failed={};this.current=null;this.loading=null;this.requestAsset();
       this.draw();
     });
     this.update({});
-    if(!forceDiagram) this.load();
+    this.requestAsset();
   }
   changeInspection(patch) {
     if(this.mode!=="webgl") return;
@@ -585,10 +704,11 @@ export class Viewer {
       event.preventDefault(); this.changeInspection(keys[event.key]);
     });
   }
-  setMode(mode,text,allowLite=false) {
+  setMode(mode,text,allowLite=true) {
     this.allowLite=allowLite && mode==="diagram";this.baseStatus=text;
     this.liteID=undefined;this.litePlate=null;
     if(mode!=="webgl") this.cancelGesture?.();
+    if(mode!=="webgl")delete this.container.dataset.cutaway;
     this.mode=mode; this.container.style.touchAction=mode==="webgl"?this.canvas.style.touchAction:"auto"; this.container.dataset.renderer=mode; this.canvas.hidden=mode!=="webgl"; this.diagram.hidden=mode==="webgl";
     // Explicit display also respects author CSS that gives the figure children a layout.
     this.canvas.style.display=mode==="webgl"?"block":"none"; this.diagram.style.display=mode==="diagram"?"block":"none";
@@ -596,35 +716,87 @@ export class Viewer {
     this.container.dispatchEvent(new CustomEvent("viewermode",{detail:{mode}}));
     this.refreshLite();
   }
-  async load() {
+  requestAsset(){
+    if(this.forceDiagram || this.lost || !this.view || this.state.beatId==="river" || this.state.beatId==="coast")return;
+    const part=this.view==="fish"?"exterior":this.view==="arches"?"branchial":"tissue";
+    if(part==="exterior"&&this.state.beatId==="breath"&&!this.warmed){
+      this.warmed=true;
+      const prepare=name=>modelGroups((this.modelURL||"shared/salmon.glb").replace(/salmon\.glb$/,name+".glb")).catch(()=>null);
+      prepare("branchial").then(g=>{
+        this.cutModel=g;this.prepareCut();
+        return prepare("tissue");
+      });
+      for(const id of ["operculum","cutaway","arches","filament","healthy","healthy-comparison","affected"])loadLitePlate(id);
+    }
+    if(this.current===part&&this.mode==="webgl")return;
+    if(this.loading===part)return;
+    if(this.mode==="diagram" && this.failed[part] && this.lastFailed===part)return;
+    this.lastFailed=null;this.loading=part;
+    if(this.assets[part]){
+      this.activate(part);
+      return;
+    }
+    this.setMode("diagram",this.failed[part]?"3D unavailable · illustrated view":"",true);
+    if(this.failed[part]){this.lastFailed=part;this.loading=null;return;}
+    this.load(part);
+  }
+  prepareCut(){
+    if(!this.cutModel || this.current!=="exterior" || this.lost || this.mode!=="webgl" || this.assets.branchial || this.loading)return;
+    try{
+      this.assets.branchial=this.upload(this.cutModel);
+      this.container.dataset.archReady="true";
+      this.draw();
+    } catch { this.cutModel=null; }
+  }
+  activate(part){
+    this.groups=this.assets[part].groups;
+    this.textures=this.assets[part].textures;
+    this.tracks=this.assets[part].tracks;
+    this.joints=this.tracks.map(()=>new Matrix4());
+    this.current=part;this.loading=null;
+    if(part==="branchial")this.container.dataset.archReady="true";
+    delete this.container.dataset.rendererReason;
+    this.container.dataset.asset=part;
+    this.container.dataset.modelTriangles=this.assets[part].count;
+    this.container.dataset.modelTextures=this.textures.length;
+    this.setMode("webgl","");
+    this.prepareCut();this.draw();
+  }
+  async load(part) {
     try {
       const gl=this.canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:false});
       if(!gl) throw Error("WebGL unavailable");
       this.gl=gl;
-      this.groups=await modelGroups(this.modelURL);
-      this.upload();
-      if(!gl.isContextLost()) this.setMode("webgl","");
+      const url=(this.modelURL||"shared/salmon.glb").replace(/salmon\.glb$/,part+".glb");
+      const groups=await modelGroups(url);
+      if(gl.isContextLost()||this.loading!==part)return;
+      if(!groups[tissueGroup(this.view)]?.batches.length)throw Error("Model missing active geometry");
+      this.assets[part]??=this.upload(groups);
+      if(!gl.isContextLost())this.activate(part);
     } catch(error) {
-      this.setMode("diagram","3D unavailable · illustrated view"); this.container.dataset.rendererReason=error.message;
+      if(this.loading!==part || this.lost)return;
+      this.failed[part]=true;this.loading=null;this.lastFailed=part;
+      this.setMode("diagram","3D unavailable · illustrated view",true);this.container.dataset.rendererReason=error.message;
+      this.draw();
     }
-    this.draw();
   }
-  upload() {
+  upload(groups) {
     const gl=this.gl;
+    if(!this.program || !gl.isProgram(this.program)){
     const derivatives=gl.getExtension("OES_standard_derivatives");
     const fragment=(derivatives?"#extension GL_OES_standard_derivatives : enable\n#define HAS_DERIVATIVES\n":"")+fragmentSource;
     this.program=programFor(gl,vertexSource,fragment);
     const names=["position","normal","color","uv","morphA","bendNA","morphB","bendNB"];
     this.attr=Object.fromEntries(names.map(n=>[n,gl.getAttribLocation(this.program,n)]));
     this.attrs=Object.values(this.attr);
-    const uniforms=["cameraView","projection","joint","weights","factor","material","maps","options","emission","baseMap","metalRoughMap","normalMap","aoMap","shadowMap","lightMatrix","keyDirection","shadowStep"];
+    const uniforms=["cameraView","projection","joint","weights","factor","material","maps","options","emission","baseMap","metalRoughMap","normalMap","aoMap","shadowMap","lightMatrix","keyDirection","shadowStep","water","layerKind","follow","exposeArch","archCenter"];
     this.uniforms=Object.fromEntries(uniforms.map(n=>[n,gl.getUniformLocation(this.program,n)]));
     gl.useProgram(this.program);
     for(const [i,name] of ["baseMap","metalRoughMap","normalMap","aoMap","shadowMap"].entries()) gl.uniform1i(this.uniforms[name],i);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
     this.blank=uploadedTexture(gl,null);
-    this.textures=this.groups.fish.textures.map(t=>uploadedTexture(gl,this.groups.fish.images[t.source],t.sampler));
+
 
     this.composite=programFor(gl,screenVertex,screenFragment);
     this.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.quad);
@@ -633,12 +805,16 @@ export class Viewer {
     this.snapshot=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.snapshot);
     for(const side of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,side,gl.CLAMP_TO_EDGE);
     for(const filter of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,filter,gl.LINEAR);
+    }
+    gl.useProgram(this.program);
+    gl.activeTexture(gl.TEXTURE0);
+    const textures=groups.fish.textures.map(t=>uploadedTexture(gl,groups.fish.images[t.source],t.sampler));
     const uploadBuffer=(target,data)=>{
       const buffer=gl.createBuffer();gl.bindBuffer(target,buffer);gl.bufferData(target,data,gl.STATIC_DRAW);return buffer;
     };
     const index32=gl.getExtension("OES_element_index_uint");
     let triangles=0;
-    for(const g of Object.values(this.groups)) {
+    for(const g of Object.values(groups)) {
       g.gpu=g.streams.map(s=>({base:uploadBuffer(gl.ARRAY_BUFFER,s.vertices),morphs:s.morphs.map(m=>uploadBuffer(gl.ARRAY_BUFFER,m.vertices))}));
       g.draws=g.batches.map(b=>{
         const wide=b.indices.BYTES_PER_ELEMENT===4;
@@ -651,18 +827,18 @@ export class Viewer {
         return {mesh,joint:b.joint,streamIndex:b.streamIndex};
       });
     }
-    this.makeTissueShadows();
-    this.container.dataset.modelTriangles=String(triangles);this.container.dataset.modelTextures=String(this.textures.length);
-    this.tracks=this.groups.fish.channels.map(c=>{
+    if(groups.healthy.draws.length||groups.arches.draws.length)this.makeTissueShadows(groups);
+    const tracks=groups.fish.channels.map(c=>{
       if(!c) return null;
       const track=new QuaternionKeyframeTrack("rotation",c.times,c.rotations.flat());
       return {sample:track.createInterpolant(),duration:c.times.at(-1),pivot:new Vector3().fromArray(c.pivot)};
     });
-    this.neutral=new Matrix4();this.joints=this.tracks.map(()=>new Matrix4());
+    this.neutral=new Matrix4();
     this.tempQuat=new Quaternion();
     gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+    return {groups,textures,tracks,count:triangles};
   }
-  makeTissueShadows() {
+  makeTissueShadows(groups) {
     // These three anatomical preparations are rigid. Their contact shadows need a single small pass per context.
     const gl=this.gl, program=programFor(gl,shadowVertex,shadowFragment);
     const attr=gl.getAttribLocation(program,"position"),matrix=gl.getUniformLocation(program,"lightMatrix");
@@ -672,7 +848,8 @@ export class Viewer {
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
     gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.enableVertexAttribArray(attr);
     gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,2);gl.disable(gl.CULL_FACE);
-    for(const g of [this.groups.arches,this.groups.healthy,this.groups.affected]) {
+    for(const g of [groups.arches,groups.healthy,groups.affected]) {
+      if(!g.draws.length)continue;
       const radius=Math.max(.1,Math.hypot(...g.extent)),target=new Vector3().fromArray(g.center);
       const light=new OrthographicCamera(-radius,radius,radius,-radius,radius,5*radius);
       light.position.copy(target).addScaledVector(keyWorld,3*radius);light.lookAt(target);light.updateMatrixWorld();
@@ -721,27 +898,39 @@ export class Viewer {
       this.canvas.setAttribute("aria-label","Rotatable anatomical model. "+plate.description);
     }
     this.view=view; this.container.dataset.anatomyView=view;
-    this.refreshLite();this.draw();
+    this.requestAsset();this.refreshLite();this.draw();
   }
   refreshLite() {
     if(!this.view || this.mode!=="diagram") {delete this.container.dataset.plateSource;return;}
     const id=this.allowLite?liteIDFor(this.state,this.view):null;
     if(id===this.liteID) return;
     this.liteID=id;this.litePlate=null;
+    delete this.container.dataset.cutaway;
     const epoch=this.liteEpoch=(this.liteEpoch||0)+1;
     this.container.dataset.plateSource="diagram";
     this.diagram.innerHTML=this.basePlate.svg;this.status.textContent=this.baseStatus;
+    this.diagram.style.visibility=id?"hidden":"visible";
+    this.waitingPlate=!!id;
     if(!id) return;
-    loadLitePlate(id).then(plate=>{
-      if(!plate || this.mode!=="diagram" || epoch!==this.liteEpoch || id!==this.liteID) return;
-      const ns="http://www.w3.org/2000/svg";
-      const svg=document.createElementNS(ns,"svg"),image=document.createElementNS(ns,"image");
-      svg.setAttribute("viewBox","0 0 "+plate.width+" "+plate.height);
-      svg.setAttribute("width","100%");svg.setAttribute("height","100%");
-      svg.setAttribute("preserveAspectRatio","xMidYMid meet");
-      svg.setAttribute("role","img");svg.setAttribute("aria-label",this.basePlate.description+" Rendered anatomical still.");
-      image.setAttribute("href",plate.href);image.setAttribute("width",plate.width);image.setAttribute("height",plate.height);
-      svg.append(image);this.diagram.replaceChildren(svg);this.litePlate=plate;
+    const loaded=loadLitePlate(id);
+    // Keep the actual HTML image mounted until the first GL frame. Do not
+    // replace a decoded photograph of the model with a second SVG paint.
+    loaded.then(plate=>{
+      if(this.mode!=="diagram" || epoch!==this.liteEpoch || id!==this.liteID) return;
+      this.waitingPlate=false;
+      this.diagram.style.visibility=this.poster&&!this.container.dataset.posterError?"hidden":"visible";
+      if(!plate){this.draw();return;}
+      if(this.poster&&!this.container.dataset.posterError){
+        this.litePlate=plate;
+        this.container.dataset.plateSource="rendered";
+        this.status.textContent=this.baseStatus?"Anatomical still":"";
+        this.draw();return;
+      }
+      if(id==="cutaway")this.container.dataset.cutaway="open";
+      const image=plate.image.isConnected?plate.image.cloneNode():plate.image;
+      image.style.cssText="display:block;width:100%;height:100%;object-fit:contain;";
+      image.alt=id==="cutaway"?"A schematic cutaway reveals one gill arch behind the eye.":this.basePlate.description+" Rendered anatomical still.";
+      this.diagram.replaceChildren(image);this.litePlate=plate;
       this.container.dataset.plateSource="rendered";
       this.status.textContent=this.baseStatus.startsWith("3D unavailable")?"3D unavailable · rendered still":"Rendered still";
       this.draw();
@@ -749,26 +938,37 @@ export class Viewer {
   }
   draw() {
     if(!this.view) return;
+    if(this.poster && this.mode==="diagram") {
+      const plate=this.litePlate || this.container.dataset.posterError;
+      this.diagram.style.visibility=this.container.dataset.posterError?"visible":"hidden";
+      this.pins.style.visibility=plate?"visible":"hidden";
+      this.leader.style.visibility=plate?"visible":"hidden";
+    } else {
+      this.pins.style.visibility=this.leader.style.visibility=this.mode==="diagram"&&this.waitingPlate?"hidden":"visible";
+    }
     const {width:w,height:h}=this.container.getBoundingClientRect();
     if(w<1 || h<1) return;
     const now=performance.now();
-    if(this.mode==="webgl" && this.state.beatId==="hero" && !this.state.reducedMotion && !this.heroComplete && !document.hidden) {
-      // One authored ventilation cycle on arrival. The plate then holds for inspection.
+    if(this.mode==="webgl" && this.state.beatId==="hero" && !this.state.inspect && !this.state.reducedMotion && !this.heroComplete && !document.hidden) {
+      // Two authored ventilation cycles on arrival. The plate then holds for inspection.
       const rect=this.container.getBoundingClientRect();
       if(rect.bottom>0 && rect.top<innerHeight) {
         this.heroStart??=now;
-        const duration=this.tracks[0]?.duration || 0;
-        this.heroTime=Math.min(duration,(now-this.heroStart)/1000);
+        const duration=(this.tracks[0]?.duration || 0)*2;
+        this.heroTime=Math.min(duration,Math.max(0,(now-this.heroStart-120)/1000));
         this.heroComplete=this.heroTime>=duration;
         if(!this.heroComplete && !this.frame) this.frame=requestAnimationFrame(()=>{this.frame=0;this.draw();});
       }
     }
     let plan=this.plan;
     if(this.jump && this.mode==="webgl") {
-      const blend=ease(now-this.jump.start,0,510);
+      const blend=ease(now-this.jump.start,0,560);
       if(blend===1) this.jump=null;
       else {
-        plan=dissolve(this.jump.from,primary(plan),blend);
+        const start=this.jump.from,end=primary(plan);
+        const slide=k=>mix(start[k],end[k],blend);
+        if(start.view===end.view)plan=single(pose(end.view,slide("zoom"),slide("yaw"),slide("pitch"),end.focus||start.focus,slide("attention")));
+        else this.jump=null;
         if(!this.frame) this.frame=requestAnimationFrame(()=>{this.frame=0;this.draw();});
       }
     }
@@ -776,7 +976,7 @@ export class Viewer {
       (this.state.beatId==="capacity" || this.state.reducedMotion?1:ease(this.state.time,45.4,48.2));
     this.drawExchange(w,h,keyOpen);
     let points;
-    if(this.mode==="webgl") points=this.draw3D(w,h,plan,keyOpen);
+    if(this.mode==="webgl" && !this.gl.isContextLost()) points=this.draw3D(w,h,plan,keyOpen);
     else {
       const plate=this.litePlate, pw=plate?.width||720, ph=plate?.height||400, scale=Math.min(w/pw,h/ph);
       const anchors=plate?.anchors||plateAnchors[this.view],shift=plate?0:(this.plateShift||0);
@@ -812,14 +1012,24 @@ export class Viewer {
   }
   drawPins(w,h,points) {
     const {beatId,hotspotId}=this.state;
-    let caption=null;
+    let caption=null;this.leader.hidden=true;
     for(const [id,b] of Object.entries(this.buttons)) {
       const p=points[id];
       const visible=!!(p && this.relevantPin(id) && p[0]>12 && p[0]<w-12 && p[1]>12 && p[1]<h-12);
       b.hidden=!visible; b.style.display=visible?"grid":"none"; b.style.placeItems="center";
       if(!visible) continue;
-      b.style.left=p[0]+"px"; b.style.top=p[1]+"px"; b.setAttribute("aria-pressed",String(id===hotspotId));
-      if(this.captionFor===id) caption={id,p};
+      let [x,y]=p;
+      if(id==="filament" || id==="operculum" || (beatId!=="lesion" && (id==="affected-tissue" || id==="lamella"))){
+        const dx=id==="operculum"?-1:1;
+        const aimX=clampTo(x+dx*Math.min(48,w*.09),[23,w-23]);
+        const aimY=clampTo(y+(id==="lamella" || y>h*.35?-1:1)*Math.min(115,h*.40),[23,h-23]);
+        this.leader.hidden=false;
+        Object.assign(this.leader.style,{left:x+"px",top:y+"px",width:Math.hypot(aimY-y,aimX-x)+"px",
+          transform:"rotate("+Math.atan2(aimY-y,aimX-x)+"rad)"});
+        x=aimX;y=aimY;
+      }
+      b.style.left=x+"px"; b.style.top=y+"px"; b.setAttribute("aria-pressed",String(id===hotspotId));
+      if(this.captionFor===id) caption={id,p:[x,y]};
     }
     this.tip.hidden=!caption; this.tip.style.display=caption?"block":"none";
     if(caption) {
@@ -832,19 +1042,26 @@ export class Viewer {
   updateJoints() {
     const seconds=this.state.reducedMotion?0:(this.state.beatId==="hero"?this.heroTime||0:this.state.time);
     this.poseTime=seconds;
+    const manual=this.state.beatId==="hero" && this.state.inspect && this.state.breathPhase!=null;
+    this.breathTime=manual?this.state.breathPhase*2.4:seconds;
     for(let i=0;i<this.tracks.length;i++) {
       if(!this.tracks[i]) continue;
       const {sample,duration,pivot}=this.tracks[i];
-      this.tempQuat.fromArray(sample.evaluate(seconds%duration)).normalize();
+      this.tempQuat.fromArray(sample.evaluate(this.breathTime%duration)).normalize();
       const m=this.joints[i].makeRotationFromQuaternion(this.tempQuat);
       const shifted=pivot.clone().applyMatrix4(m);
       m.setPosition(pivot.clone().sub(shifted));
     }
   }
   draw3D(w,h,plan,keyOpen) {
-    const gl=this.gl,ratio=Math.min(window.devicePixelRatio||1,w<500?1.5:2,1800/Math.max(w,h)),cw=Math.round(w*ratio),ch=Math.round(h*ratio);
+    const gl=this.gl,ratio=this.director?1:Math.min(window.devicePixelRatio||1,w<500?1.5:2,1800/Math.max(w,h)),cw=Math.round(w*ratio),ch=Math.round(h*ratio);
     if(this.canvas.width!==cw || this.canvas.height!==ch) {this.canvas.width=cw;this.canvas.height=ch;}
     this.updateJoints();
+    if(this.poster){
+      const phase=(this.breathTime/2.4)%1;
+      this.container.dataset.phase=String(Math.round(phase*100));
+      this.leader.style.opacity=this.heroComplete||this.state.inspect||this.state.reducedMotion?"1":".53";
+    }
     const first=this.drawLayer(plan.a,w,h,keyOpen);
     if(!plan.b) return first;
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.snapshot);
@@ -871,28 +1088,54 @@ export class Viewer {
     gl.viewport(0,Math.round((h-vh)*ch/h),Math.round(vw*cw/w),Math.round(vh*ch/h));
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.program);
     const aspect=vw/vh, [ex,ey,ez]=bounds.extent;
-    const halfWidth=Math.max(.001,ex,ez,ey*aspect,ez*.25*aspect)/pose.zoom;
+    const hero=state.beatId==="hero";
+    const naturalWidth=Math.max(.001,ex,ez,ey*aspect,ez*.25*aspect);
+    const halfWidth=(hero?ex*Math.max(1,aspect/1.8):naturalWidth)/pose.zoom;
     camera.zoom=state.magnification;
     camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfWidth/aspect;camera.bottom=-camera.top;
     const target=new Vector3().fromArray(bounds.center);
     // Use the reference preparation's framing in each local group, even when a lesion changes the mesh bounds.
     if(comparisonView){
       target.sub(new Vector3().fromArray(bounds.origin)).add(new Vector3().fromArray(group.origin));
-      target.x-=bounds.extent[0]*.26;
+      target.x-=bounds.extent[0]*.085;
     }
     const focus=anchorPosition(group,pose.focus,this.joints);
     if(focus) target.lerp(focus,pose.attention);
+    if(pose.view==="fish" && pose.focus==="operculum" && !this.director){
+      // Pan slightly ahead of the zoom, leaving space for the whole mouth on narrow devices.
+      target.x=Math.min(target.x,-2.59+halfWidth*.925);
+    }
     camera.quaternion.setFromEuler(new Euler(radians(-(pose.pitch+state.elevation)),radians(pose.yaw+state.rotation),0,"YXZ"));
     camera.position.set(0,0,8).applyQuaternion(camera.quaternion).add(target);
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     const u=this.uniforms,attr=this.attr;
     gl.uniformMatrix4fv(u.lightMatrix,false,(group.lightMatrix||this.neutral).elements);
-    gl.uniform3fv(u.keyDirection,keyWorld.clone().applyQuaternion(camera.quaternion.clone().invert()).toArray());
+    const chosen=state.hotspotId==="filament";
+    const follow=group===this.groups.arches ? (this.filmFocus??(chosen?1.:state.reducedMotion?Number(state.time>=35):ease(state.time,32.8,36))) : 0;
+    gl.uniform1f(u.follow,follow);
+    const sideLight=state.raking===true;
+    const key=sideLight?new Vector3(-1,.35,.08).normalize():keyWorld;
+    gl.uniform3fv(u.keyDirection,key.clone().applyQuaternion(camera.quaternion.clone().invert()).toArray());
+    gl.uniform4f(u.water,this.poseTime,Number(sideLight),group.origin[0],.5-.5*Math.cos(2*Math.PI*(this.breathTime/2.4-.23)));
     gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,group.shadow||this.blank);
-    gl.uniform1f(u.shadowStep,group.shadow?1/shadowSize:0);
+    gl.uniform1f(u.shadowStep,group.shadow&&!sideLight?1/shadowSize:0);
     gl.uniformMatrix4fv(u.cameraView,false,camera.matrixWorldInverse.elements);
     gl.uniformMatrix4fv(u.projection,false,camera.projectionMatrix.elements);
-    const stateWeights=group.streams.map(stream=>morphAt(stream,this.poseTime,state.reducedMotion));
+    const stateWeights=group.streams.map(stream=>{
+      const jaw=stream.weights?.times.length===25;
+      const w=morphAt(stream,jaw?this.breathTime:this.poseTime,state.reducedMotion&&!jaw);
+      const envelope=state.beatId==="hero"&&!jaw?ease(this.poseTime,0,.86)*(1-ease(this.poseTime,3.37,4.8)):1;
+      return w.map(a=>a*envelope);
+    });
+    const inHead=pose.view==="fish" && this.assets.branchial && !hero &&
+      Math.abs(pose.yaw+state.rotation)<48 && Math.abs(pose.pitch+state.elevation)<33;
+    const opening=inHead?(this.director?(this.filmCut||0):state.beatId==="breath"?
+      (state.cutaway??(!state.reducedMotion&&!state.hotspotId?ease(state.time,25.55,26.87):0)):0):0;
+    gl.uniform1f(u.exposeArch,opening);
+    if(opening>0)gl.uniform3fv(u.archCenter,new Vector3(-1.748,.024,.145).applyMatrix4(camera.matrixWorldInverse).toArray());
+    if(opening>0)this.container.dataset.cutaway="open";
+    else if(this.container.hasAttribute("data-cutaway"))delete this.container.dataset.cutaway;
+    const drawMeshes=(group,placement=null)=>{
     let streamIndex=-1;
     for(const batch of group.draws) {
       if(streamIndex!==batch.streamIndex) {
@@ -907,10 +1150,11 @@ export class Viewer {
             pair.forEach((a,j)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,12*j);});
           } else pair.forEach(a=>{gl.disableVertexAttribArray(a);gl.vertexAttrib3f(a,0,0,0);});
         }
-        const weight=stateWeights[streamIndex];gl.uniform2f(u.weights,weight[0]||0,weight[1]||0);
+        const weight=placement?[0,0]:stateWeights[streamIndex];gl.uniform2f(u.weights,weight[0]||0,weight[1]||0);
       }
-      gl.uniformMatrix4fv(u.joint,false,(batch.joint?this.joints[batch.joint-1]:this.neutral).elements);
+      gl.uniformMatrix4fv(u.joint,false,(placement||(batch.joint?this.joints[batch.joint-1]:this.neutral)).elements);
       const mat=batch.material,pbr=mat.pbrMetallicRoughness||{},blend=mat.alphaMode==="BLEND";
+      gl.uniform1f(u.layerKind,({skin:1,"clear lens":2,fin:3,"fin ray":4,operculum:5})[mat.name]||0);
       gl.uniform4fv(u.factor,pbr.baseColorFactor||[1,1,1,1]);gl.uniform2f(u.material,pbr.metallicFactor??1,pbr.roughnessFactor??1);
       gl.uniform3fv(u.emission,mat.emissiveFactor||[0,0,0]);
       const maps=[pbr.baseColorTexture,pbr.metallicRoughnessTexture,mat.normalTexture,mat.occlusionTexture];
@@ -925,8 +1169,25 @@ export class Viewer {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,batch.elements);
       gl.drawElements(gl.TRIANGLES,batch.indices.length,batch.type,0);
     }
+    };
+    drawMeshes(group);
+    if(opening>0){
+      // Reuse the complete preparation at a deliberately illustrative scale.
+      // The same depth buffer occludes all parts outside the opening.
+      const g=this.assets.branchial.groups.arches;
+      const k=.20;
+      this.archPlacement??=new Matrix4().fromArray([k,0,0,0,0,k,0,0,0,0,k,0,
+        -1.715-k*g.origin[0],.013,.142,1]);
+      gl.uniform1f(u.exposeArch,0);
+      gl.uniform4f(u.water,this.poseTime,0,g.origin[0],0);
+      gl.uniformMatrix4fv(u.lightMatrix,false,g.lightMatrix.elements);
+      gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,g.shadow||this.blank);
+      gl.uniform1f(u.shadowStep,g.shadow?1/shadowSize:0);
+      drawMeshes(g,this.archPlacement);
+    }
     gl.activeTexture(gl.TEXTURE0);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);
     const points={};
+    if(this.director)return points;
     for(const {mesh,joint,streamIndex:i} of group.probes) {
       mesh.matrixWorld.copy(joint?this.joints[joint-1]:this.neutral);
       if(mesh.morphTargetInfluences) for(let j=0;j<mesh.morphTargetInfluences.length;j++) mesh.morphTargetInfluences[j]=stateWeights[i][j]||0;
@@ -935,7 +1196,7 @@ export class Viewer {
     const signature=[pose.yaw+state.rotation,pose.pitch+state.elevation,group===this.groups.fish?this.poseTime:0].join("/");
     if(group.visibilityKey!==signature){group.visibilityKey=signature;group.visibility={};}
     for(const id of Object.keys(plateAnchors[pose.view])) {
-      if(!this.relevantPin(id)) continue;
+      if(!this.relevantPin(id) || (opening>0&&id==="operculum")) continue;
       const p=anchorPosition(group,id,this.joints);
       if(!p) continue;
       const projected=p.clone().project(camera);
@@ -959,4 +1220,67 @@ export class Viewer {
     }
     return true;
   }
+}
+
+// Trace a real intersection through both mesh surfaces. The two preparations have
+// different scene origins. Work in their local coordinates at the same depth.
+// Index edges by their vertex pair so no tolerance-based welding is needed.
+export async function sectionPair(modelURL) {
+  const groups=await modelGroups(modelURL.replace(/salmon\.glb$/,"tissue.glb"));
+  const makeTracer=({streams,batches,origin})=>{
+    const vertices=streams[0].position.array;
+    const stride=vertices.length/3;
+    const indices=batches[0].indices;
+    const id=(a,b)=>Math.min(a,b)*stride+Math.max(a,b);
+    function trace(z) {
+      const next=new Map(), coords=new Map();
+      for(let i=0;i<indices.length;i+=3) {
+        const a=indices[i],b=indices[i+1],c=indices[i+2];
+        const za=vertices[3*a+2]>z,zb=vertices[3*b+2]>z,zc=vertices[3*c+2]>z;
+        if(za===zb && zb===zc)continue;
+        const tri=[a,b,c,a];
+        let start,end;
+        for(let j=0;j<3;j++){
+          const u=tri[j],v=tri[j+1],uz=vertices[u*3+2],vz=vertices[v*3+2];
+          if((uz>z)===(vz>z))continue;
+          if(uz<z){end=id(u,v);continue;}
+          start=id(u,v);
+          const w=(z-uz)/(vz-uz);
+          const x=mix(vertices[u*3],vertices[v*3],w)-origin[0];
+          const y=mix(vertices[u*3+1],vertices[v*3+1],w)-origin[1];
+          coords.set(start,[(x+.67)*400,(.69-y)*400]);
+        }
+        next.set(start,end);
+      }
+      // Render only closed paths. Even-odd fill preserves any interior voids.
+      let path="";
+      for(const first of next.keys()){
+        let key=first,cmd="M",line="",previous=null;
+        do{
+          if(!next.has(key))throw Error("Open section contour");
+          const [x,y]=coords.get(key);
+          if(!previous || Math.hypot(x-previous[0],y-previous[1])>1.05){
+            line+=cmd+x.toFixed(2)+" "+y.toFixed(2);
+            cmd="L";previous=[x,y];
+          }
+          const target=next.get(key);
+          next.delete(key);key=target;
+        }while(key!==first);
+        path+=line+"Z";
+      }
+      if(!path)throw Error("No visible tissue");
+      return path;
+    }
+    return trace;
+  };
+  const trace=[groups.healthy,groups.affected].map(makeTracer);
+  const cache=new Map();
+  return position=>{
+    if(!cache.has(position)){
+      // Avoid coplanar runs along the meshing grid, including the centre plane.
+      const depth=.139731-.006995*position;
+      cache.set(position,trace.map(f=>f(depth)));
+    }
+    return cache.get(position);
+  };
 }

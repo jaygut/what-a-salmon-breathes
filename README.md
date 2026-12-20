@@ -1,9 +1,11 @@
 # What a Salmon Breathes
 
-An illustrated, interactive case study of Atlantic salmon gills, separately measured physiology and the 2022 Stulaigh inspection, with the 150-second Full HD film and the earlier review animatic.
+[Explore the interactive story](https://jaygut.github.io/what-a-salmon-breathes/scroll/) · [Watch the film](https://jaygut.github.io/what-a-salmon-breathes/film/outputs/master/what-a-salmon-breathes.mp4) · [Read the transcript](https://jaygut.github.io/what-a-salmon-breathes/film/outputs/master/transcript.html)
 
-**Open the study:** https://jaygut.github.io/what-a-salmon-breathes/
+Follow water through the gills of an Atlantic salmon, compare two illustrated tissue sections with published histology and examine the 2022 Stulaigh inspection. The film runs for 2 minutes 30 seconds with English narration and captions.
 
-This repository holds only the built static site. Sources, licences and credits are listed inside the page. Third-party material keeps its own licence: Chalmers et al. (2017) histology and the Fjorden and Laique photography under CC BY 4.0, Natural Earth land data in the public domain, Scottish Government records under the Open Government Licence, and Three.js under MIT (`scroll/vendor/three-0.185.1/LICENSE`). Narration is synthetic, made with the public-domain LJSpeech voice.
+The story distinguishes the farm inspection from physiological measurements in other fish. The anatomy, motion and welfare interpretation await specialist review.
 
-The anatomical reconstruction and welfare interpretation await specialist review.
+## Sources and credits
+
+The [evidence register](https://jaygut.github.io/what-a-salmon-breathes/scroll/#references) and [film credits](https://jaygut.github.io/what-a-salmon-breathes/film/outputs/master/transcript.html#credits) link to the original sources. Chalmers et al. (2017) histology and photographs from Fjorden et al. and Talha Laique are used under CC BY 4.0. Natural Earth land data are in the public domain. Scottish Government records are used under the Open Government Licence v3.0. The synthetic narration uses the public-domain LJSpeech voice. Three.js is distributed under the [MIT licence](scroll/vendor/three-0.185.1/LICENSE).
